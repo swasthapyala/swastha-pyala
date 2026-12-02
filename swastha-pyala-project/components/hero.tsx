@@ -23,7 +23,12 @@ export function Hero() {
           <a href="#reserve" className={cn(buttonVariants({ size: 'lg' }), 'h-12 rounded-full px-6 text-base')}>
             Reserve a Table
             <ArrowRight data-icon="inline-end" />
-          </a>
+          </a><a
+  href="/order.html"
+  className="inline-flex items-center gap-2 rounded-full bg-[#007046] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#007B82]"
+>
+  🛒 Order Online
+</a>
           <a
             href="#menu"
             className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 rounded-full bg-transparent px-6 text-base')}
