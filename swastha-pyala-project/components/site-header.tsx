@@ -76,7 +76,9 @@ export function SiteHeader() {
             href="#reserve"
             onClick={() => setOpen(false)}
             className={cn(buttonVariants({ size: 'lg' }), 'mt-3 h-11 w-full rounded-full')}
-          >
+          ><a href="/order.html" className="text-sm font-semibold text-[#007046] hover:text-[#007B82]">
+  Order Online
+</a>
             Book a Table
           </a>
         </nav>
