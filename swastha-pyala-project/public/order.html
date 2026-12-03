@@ -3,478 +3,785 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Online | Swastha Pyala Cafe & Restaurant, Mhow</title>
+  <title>Order Online | Swastha Pyala Cafe & Restaurant</title>
+  <link rel="icon" href="/icon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="/menu-data.js"></script>
   <style>
     :root {
       --teal: #007B82;
-      --green: #007046;
-      --cream: #EDE1C7;
-      --cream-light: #FAF6EE;
-      --dark: #102A2E;
-      --muted: #52676A;
-      --border: #D9CCB2;
+      --deep-green: #007046;
+      --beige: #EDE1C7;
+      --cream: #FAF6EE;
+      --saffron: #E07A2B;
+      --text-dark: #1E2923;
+      --text-muted: #5A6860;
+      --card-bg: #FFFFFF;
+      --border: #DFD3BA;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--cream-light);
-      color: var(--dark);
+      background-color: var(--cream);
+      color: var(--text-dark);
       padding-bottom: 110px;
     }
-    header {
-      background: linear-gradient(135deg, var(--teal), var(--green));
-      color: #fff;
-      padding: 18px 16px 20px;
-      border-bottom: 4px solid var(--cream);
-      box-shadow: 0 4px 16px rgba(0, 112, 70, 0.18);
-    }
-    .brand-wrap { max-width: 780px; margin: 0 auto; }
-    .badge-veg {
-      display: inline-block;
-      background: rgba(237, 225, 199, 0.2);
-      border: 1px solid var(--cream);
-      color: var(--cream);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 26px;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-    }
-    .sub-addr { font-size: 12px; opacity: 0.9; margin-top: 4px; }
-    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
 
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: #fff;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+    /* Top Sticky Header */
+    .top-bar {
       position: sticky;
-      top: 8px;
-      z-index: 20;
-      box-shadow: 0 4px 12px rgba(16, 42, 46, 0.06);
+      top: 0;
+      z-index: 50;
+      background: var(--deep-green);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    @media (max-width: 540px) { .filter-bar { grid-template-columns: 1fr; } }
-    select, input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--dark);
-      background: #fff;
-      outline: none;
-    }
-    select:focus, input:focus, textarea:focus { border-color: var(--teal); }
-
-    .cat-heading {
-      font-family: 'DM Serif Display', serif;
-      font-size: 20px;
-      color: var(--teal);
-      margin: 16px 0 10px;
-      padding-bottom: 4px;
-      border-bottom: 1.5px solid var(--border);
-    }
-    .menu-grid { display: grid; gap: 10px; }
-    .item-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
+    .top-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .veg-dot {
+    .back-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 15px;
-      height: 15px;
-      border: 1.5px solid var(--green);
-      border-radius: 3px;
-      margin-right: 6px;
-      vertical-align: middle;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: background 0.2s;
     }
-    .veg-dot::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .item-title { font-weight: 700; font-size: 15px; color: var(--dark); }
-    .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .item-price { font-weight: 800; font-size: 15px; color: var(--green); margin-top: 5px; }
+    .back-btn:hover { background: rgba(255,255,255,0.28); }
 
-    .qty-box {
+    .brand-title {
       display: flex;
       align-items: center;
+      gap: 10px;
+    }
+    .brand-title img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand-title h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .member-cta-btn {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .member-cta-btn:hover { opacity: 0.92; }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Info & Membership Banner */
+    .promo-banner {
+      background: linear-gradient(135deg, var(--beige) 0%, #F7EFE0 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .promo-banner p {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+    .promo-banner strong { color: var(--deep-green); }
+
+    /* Search & Category Tabs */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .search-input:focus { outline: none; border-color: var(--teal); }
+
+    .cat-tabs {
+      display: flex;
       gap: 8px;
-      background: var(--cream-light);
-      border: 1.5px solid var(--teal);
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .cat-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-tab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .item-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .item-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .item-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--deep-green);
+    }
+    .add-btn {
+      background: var(--deep-green);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
       border-radius: 8px;
-      padding: 4px 8px;
-      flex-shrink: 0;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--beige);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
     }
     .qty-btn {
-      background: var(--teal);
+      background: var(--deep-green);
       color: #fff;
       border: none;
       width: 26px;
       height: 26px;
       border-radius: 6px;
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
-    }
-    .qty-val { font-weight: 800; min-width: 18px; text-align: center; font-size: 14px; }
-    .add-btn {
-      background: var(--teal);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .checkout-card {
-      background: #fff;
-      border: 1.5px solid var(--teal);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 20px;
-    }
-    .checkout-card h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 20px;
-      color: var(--teal);
-      margin-bottom: 12px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
-    .summary-box {
-      background: var(--cream-light);
-      border: 1px dashed var(--teal);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 13.5px;
-    }
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--green);
-      border-top: 1px solid var(--border);
-      padding-top: 7px;
-      margin-top: 6px;
-    }
-    .wa-submit {
-      width: 100%;
-      background: var(--green);
-      color: #fff;
-      border: none;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 112, 70, 0.25);
-    }
-    .sticky-bar {
+    /* Floating Bottom Cart Bar */
+    .floating-cart {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--dark);
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 720px;
+      background: var(--deep-green);
       color: #fff;
-      padding: 12px 16px;
+      padding: 14px 20px;
+      border-radius: 14px;
       display: none;
-      justify-content: space-between;
       align-items: center;
-      z-index: 50;
-      border-top: 3px solid var(--cream);
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      z-index: 60;
     }
-    .sticky-inner {
-      max-width: 780px;
+    .floating-cart.visible { display: flex; }
+    .checkout-trigger {
+      background: var(--saffron);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* Modals (Checkout & Become a Member) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
       width: 100%;
-      margin: 0 auto;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .sticky-btn {
-      background: var(--cream);
-      color: var(--dark);
+    .modal-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--deep-green);
+    }
+    .close-modal {
+      background: none;
       border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    /* Payment Box inside Checkout */
+    .payment-box {
+      background: var(--cream);
+      border: 1.5px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .payment-box h3 {
+      font-size: 0.98rem;
+      color: var(--deep-green);
+      margin-bottom: 6px;
+    }
+    .qr-img {
+      width: 180px;
+      height: 180px;
+      margin: 8px auto;
+      display: block;
+      border: 4px solid #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .upi-app-btn {
+      display: inline-block;
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
       padding: 9px 16px;
       border-radius: 8px;
-      font-weight: 800;
-      font-size: 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 6px 0 10px;
+    }
+    .upi-id-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      border: 1px dashed var(--border);
+    }
+
+    .submit-wa-btn {
+      width: 100%;
+      background: #1E9E52;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
+      margin-top: 8px;
+    }
+    .submit-wa-btn:hover { background: #178242; }
+
+    .order-summary-list {
+      background: #F9F6F0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .order-summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .order-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--deep-green);
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding-top: 6px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand-wrap">
-      <div class="badge-veg" id="cafeTagline">100% Vegetarian • Zero Refined Sugar</div>
-      <h1 id="cafeName">Swastha Pyala Cafe & Restaurant</h1>
-      <div class="sub-addr" id="cafeAddress">Rudraksh Verma Complex, Rau Mandleshwar Road, Gawali Palasia, Mhow</div>
+
+  <!-- Top Header with Back to Home & Become a Member -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="/" class="back-btn">← Back to Home</a>
+      <div class="brand-title">
+        <img src="/icon.png" alt="Swastha Pyala" onerror="this.style.display='none'" />
+        <h1>Swastha Pyala Online Order</h1>
+      </div>
+      <button type="button" class="member-cta-btn" onclick="openMemberModal()">🌟 Become a Member</button>
     </div>
   </header>
 
   <main class="container">
-    <div class="filter-bar">
-      <select id="categorySelect" aria-label="Select Category">
-        <option value="ALL">All Menu Categories</option>
-      </select>
-      <input type="text" id="searchInput" placeholder="Search chai, chilla, daliya, biscuits..." />
+    <!-- Membership & Prepaid Notice Banner -->
+    <div class="promo-banner">
+      <p>
+        <strong>Zero-Commission Direct Cafe Order:</strong> Freshly prepared after UPI payment confirmation. Join our <strong>Swastha Pyala Wellness Club</strong> for festive discounts &amp; free herbal kadha offers!
+      </p>
+      <button type="button" class="member-cta-btn" onclick="openMemberModal()">Join Free &amp; Get Offers →</button>
     </div>
 
-    <div id="menuContainer"></div>
+    <!-- Search & Categories -->
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search khichdi, chilla, kadha, millet meals..." oninput="renderMenu()" />
+      <div class="cat-tabs" id="catTabs"></div>
+    </div>
 
-    <section class="checkout-card" id="checkoutSection">
-      <h2>Complete Your Order</h2>
-      <div class="form-grid">
-        <div class="field">
-          <label>Your Name *</label>
-          <input type="text" id="custName" placeholder="Enter your full name" required />
-        </div>
-        <div class="field">
-          <label>Mobile / WhatsApp Number *</label>
-          <input type="tel" id="custMobile" maxlength="10" placeholder="10-digit mobile number" required />
-        </div>
-        <div class="field">
-          <label>Order Type *</label>
-          <select id="orderType">
-            <option value="Takeaway / Self-Pickup">Takeaway / Self-Pickup (Mhow Cafe)</option>
-            <option value="Dine-In (Table QR)">Dine-In at Cafe (Enter Table No. below)</option>
-            <option value="Local Delivery (Mhow)">Local Delivery (Mhow Area)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Table No. / Delivery Address / Note</label>
-          <input type="text" id="orderNote" placeholder="e.g. Table 4, or Kodariya Mhow, Less sweet..." />
-        </div>
-      </div>
-
-      <div class="summary-box" id="cartSummaryBox">
-        <div style="color:var(--muted);">No items selected yet. Add items from the menu above.</div>
-      </div>
-
-      <button type="button" class="wa-submit" onclick="submitWhatsAppOrder()">
-        Place Order on WhatsApp (+91 8823882888)
-      </button>
-    </section>
+    <!-- Menu Items Grid -->
+    <div class="menu-grid" id="menuGrid"></div>
   </main>
 
-  <div class="sticky-bar" id="stickyBar">
-    <div class="sticky-inner">
-      <div>
-        <div style="font-size:12px; color:var(--cream);" id="stickyCount">0 Items</div>
-        <div style="font-size:16px; font-weight:800;" id="stickyTotal">₹0.00</div>
+  <!-- Floating Bottom Cart Bar -->
+  <div class="floating-cart" id="floatingCart">
+    <div>
+      <div style="font-size: 0.82rem; opacity: 0.9;" id="cartCountLabel">0 Items Selected</div>
+      <div style="font-size: 1.15rem; font-weight: 700;" id="cartTotalLabel">₹0</div>
+    </div>
+    <button type="button" class="checkout-trigger" onclick="openCheckoutModal()">Pay &amp; Place Order →</button>
+  </div>
+
+  <!-- CHECKOUT + MANDATORY UPI PAYMENT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Complete Payment &amp; Order</h2>
+        <button type="button" class="close-modal" onclick="closeCheckoutModal()">&times;</button>
       </div>
-      <button type="button" class="sticky-btn" onclick="document.getElementById('checkoutSection').scrollIntoView({behavior:'smooth'})">
-        Review & Order →
-      </button>
+
+      <div class="order-summary-list" id="checkoutSummary"></div>
+
+      <form id="orderForm" onsubmit="submitWhatsAppOrder(event)">
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Mobile Number *</label>
+          <input type="tel" id="custPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Order Type *</label>
+          <select id="orderType" onchange="toggleAddressField()">
+            <option value="Takeaway / Self-Pickup">Takeaway / Self-Pickup (Mhow Cafe)</option>
+            <option value="Dine-In (Pre-Order)">Dine-In (Ready on Arrival)</option>
+            <option value="Local Home Delivery">Local Home Delivery (Mhow / Gawali Palasia)</option>
+          </select>
+        </div>
+        <div class="form-group" id="addressGroup" style="display:none;">
+          <label>Delivery Address *</label>
+          <textarea id="custAddress" rows="2" placeholder="House/Flat No., Colony, Landmark in Mhow"></textarea>
+        </div>
+
+        <!-- Mandatory Prepaid UPI Payment Section -->
+        <div class="payment-box">
+          <h3>Step 1: Pay <span id="payAmountText">₹0</span> via UPI (Prepaid Only)</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Scan QR with PhonePe, GPay, or Paytm — or tap Pay button on mobile</p>
+          <img id="dynamicQrImg" class="qr-img" src="" alt="Scan UPI QR to Pay" />
+          <div>
+            <a id="upiDeepLink" href="#" class="upi-app-btn">📱 Open UPI App &amp; Pay Now</a>
+          </div>
+          <div class="upi-id-tag">UPI ID: <strong id="displayUpiId"></strong></div>
+        </div>
+
+        <div class="form-group">
+          <label>Step 2: Enter 12-Digit UPI Transaction / UTR ID *</label>
+          <input type="text" id="upiRefInput" required minlength="6" maxlength="24" placeholder="e.g., 433819283746 (Required to confirm order)" />
+        </div>
+
+        <div class="form-group">
+          <label>Cooking Instructions (Optional)</label>
+          <input type="text" id="orderNotes" placeholder="Less spicy, no onion-garlic, extra jaggery..." />
+        </div>
+
+        <button type="submit" class="submit-wa-btn">✅ Send Paid Order on WhatsApp</button>
+      </form>
     </div>
   </div>
 
-  <script src="menu-data.js"></script>
+  <!-- BECOME A MEMBER (LEAD GENERATION) MODAL -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🌟 Become a Swastha Pyala Member</h2>
+        <button type="button" class="close-modal" onclick="closeMemberModal()">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+        Register free to receive VIP wellness meal offers, festive coupons, and a complimentary Ayurvedic Kadha on your birthday!
+      </p>
+      <form onsubmit="submitMemberLead(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="memName" required placeholder="Your Full Name" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number *</label>
+          <input type="tel" id="memPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit WhatsApp Number" />
+        </div>
+        <div class="form-group">
+          <label>Area / Locality (Mhow / Indore)</label>
+          <input type="text" id="memArea" placeholder="e.g., Kodariya, Gawali Palasia, Mhow Gaon" />
+        </div>
+        <div class="form-group">
+          <label>Birthday or Anniversary Date (For Special Gift)</label>
+          <input type="date" id="memDob" />
+        </div>
+        <div class="form-group">
+          <label>Favorite Healthy Choice</label>
+          <select id="memPref">
+            <option value="Millet Meals & Khichdi">Millet Meals &amp; Khichdi</option>
+            <option value="Ayurvedic Kadha & Herbal Tea">Ayurvedic Kadha &amp; Herbal Tea</option>
+            <option value="Sprouts, Chilla & Breakfast">Sprouts, Chilla &amp; Breakfast</option>
+            <option value="Sugar-Free / Jaggery Sweets & Shakes">Sugar-Free / Jaggery Sweets &amp; Shakes</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-wa-btn" style="background: var(--saffron);">🎁 Register Free &amp; Activate Offers</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const menuData = window.SP_ONLINE_MENU || { items: [], categories: [], whatsappOrderPhone: "918823882888", currency: "₹" };
-    const cart = {};
+    // =========================================================
+    // CONFIGURATION: Update your Merchant UPI ID here if needed
+    // =========================================================
+    const CONFIG = {
+      WHATSAPP_NUMBER: "918823882888",
+      UPI_ID: "9707050090m1@pnb", // <-- Replace with your exact PhonePe/GPay Merchant UPI ID
+      MERCHANT_NAME: "Digi Aves"
+    };
 
-    document.getElementById("cafeName").textContent = menuData.cafeName || "Swastha Pyala Cafe & Restaurant";
-    document.getElementById("cafeTagline").textContent = menuData.tagline || "100% Vegetarian • Zero Refined Sugar";
-    document.getElementById("cafeAddress").textContent = menuData.address || "";
+    // Fallback menu in case menu-data.js is still loading
+    const FALLBACK_MENU = [
+      { id: "sp1", category: "Ayurvedic Kadha & Chai", name: "Tulsi Ginger Jaggery Kadha", price: 60, desc: "Immunity-boosting herbal decoction sweetened with pure organic jaggery." },
+      { id: "sp2", category: "Wholesome Khichdi", name: "Dal Palak Millet Khichdi", price: 140, desc: "Nutritious foxtail millet and moong dal cooked with fresh spinach & desi ghee." },
+      { id: "sp3", category: "Healthy Chilla & Bowls", name: "Paneer Stuffed Moong Dal Chilla", price: 120, desc: "High-protein crispy moong chilla stuffed with spiced cottage cheese & herbs." },
+      { id: "sp4", category: "Healthy Chilla & Bowls", name: "Sprouted Bhel Wellness Bowl", price: 90, desc: "Steamed moong-moth sprouts tossed with pomegranate, lemon & roasted jeera." }
+    ];
 
-    const catSelect = document.getElementById("categorySelect");
-    const activeItems = (menuData.items || []).filter(it => it && it.available !== false);
-    const catList = (menuData.categories && menuData.categories.length)
-      ? menuData.categories
-      : Array.from(new Set(activeItems.map(i => i.category)));
+    let menuItems = (window.SP_ONLINE_MENU && Array.isArray(window.SP_ONLINE_MENU) && window.SP_ONLINE_MENU.length > 0)
+      ? window.SP_ONLINE_MENU
+      : FALLBACK_MENU;
 
-    catList.forEach(cat => {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      opt.textContent = cat;
-      catSelect.appendChild(opt);
-    });
+    let selectedCategory = "All";
+    let cart = {};
+
+    function init() {
+      document.getElementById("displayUpiId").textContent = CONFIG.UPI_ID;
+      prefillSavedCustomer();
+      renderCategories();
+      renderMenu();
+    }
+
+    function prefillSavedCustomer() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("sp_member_profile") || "{}");
+        if (saved.name) {
+          document.getElementById("custName").value = saved.name;
+          document.getElementById("memName").value = saved.name;
+        }
+        if (saved.phone) {
+          document.getElementById("custPhone").value = saved.phone;
+          document.getElementById("memPhone").value = saved.phone;
+        }
+      } catch (e) {}
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(menuItems.map(i => i.category || "Specials"))];
+      const container = document.getElementById("catTabs");
+      container.innerHTML = cats.map(c => `
+        <button type="button" class="cat-tab ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = menuItems.filter(item => {
+        if (item.available === false) return false;
+        const matchCat = selectedCategory === "All" || (item.category || "Specials") === selectedCategory;
+        const matchText = !q || item.name.toLowerCase().includes(q) || (item.desc || "").toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      const grid = document.getElementById("menuGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted);">No matching dishes found.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="menu-card">
+            <div>
+              <div class="item-cat">${item.category || "Special"}</div>
+              <div class="item-name">${item.name}</div>
+              <div class="item-desc">${item.desc || ""}</div>
+            </div>
+            <div class="item-footer">
+              <span class="item-price">₹${item.price}</span>
+              ${qty === 0
+                ? `<button type="button" class="add-btn" onclick="updateQty('${item.id}', 1)">+ Add</button>`
+                : `<div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+                    <span>${qty}</span>
+                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                  </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     function updateQty(id, delta) {
       const next = (cart[id] || 0) + delta;
       if (next <= 0) delete cart[id];
       else cart[id] = next;
       renderMenu();
-      renderCart();
+      updateCartBar();
     }
 
-    function renderMenu() {
-      const selectedCat = catSelect.value;
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const container = document.getElementById("menuContainer");
-      container.innerHTML = "";
-
-      const filtered = activeItems.filter(it => {
-        const catOk = selectedCat === "ALL" || it.category === selectedCat;
-        const qOk = !q || it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q);
-        return catOk && qOk;
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = '<div style="background:#fff;padding:24px;border-radius:12px;text-align:center;color:var(--muted);">No matching items found.</div>';
-        return;
+    function getCartTotals() {
+      let count = 0;
+      let total = 0;
+      const lines = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => String(m.id) === String(id));
+        if (item) {
+          count += qty;
+          const sub = item.price * qty;
+          total += sub;
+          lines.push({ name: item.name, qty, price: item.price, sub });
+        }
       }
-
-      const grouped = {};
-      filtered.forEach(it => {
-        if (!grouped[it.category]) grouped[it.category] = [];
-        grouped[it.category].push(it);
-      });
-
-      Object.keys(grouped).forEach(cat => {
-        const h = document.createElement("h3");
-        h.className = "cat-heading";
-        h.textContent = cat;
-        container.appendChild(h);
-
-        const grid = document.createElement("div");
-        grid.className = "menu-grid";
-
-        grouped[cat].forEach(it => {
-          const qty = cart[it.id] || 0;
-          const card = document.createElement("div");
-          card.className = "item-card";
-          card.innerHTML = `
-            <div>
-              <div class="item-title"><span class="veg-dot"></span>${it.name}</div>
-              ${it.desc ? `<div class="item-desc">${it.desc}</div>` : ""}
-              <div class="item-price">${menuData.currency || "₹"}${Number(it.price).toFixed(2)}</div>
-            </div>
-            ${qty > 0
-              ? `<div class="qty-box">
-                   <button type="button" class="qty-btn" onclick="updateQty('${it.id}', -1)">−</button>
-                   <span class="qty-val">${qty}</span>
-                   <button type="button" class="qty-btn" onclick="updateQty('${it.id}', 1)">+</button>
-                 </div>`
-              : `<button type="button" class="add-btn" onclick="updateQty('${it.id}', 1)">+ Add</button>`
-            }
-          `;
-          grid.appendChild(card);
-        });
-
-        container.appendChild(grid);
-      });
+      return { count, total, lines };
     }
 
-    function renderCart() {
-      const box = document.getElementById("cartSummaryBox");
-      const sticky = document.getElementById("stickyBar");
-      const entries = Object.keys(cart).map(id => {
-        const it = activeItems.find(x => x.id === id);
-        return it ? { item: it, qty: cart[id] } : null;
-      }).filter(Boolean);
-
-      if (!entries.length) {
-        box.innerHTML = '<div style="color:var(--muted);">No items selected yet. Add items from the menu above.</div>';
-        sticky.style.display = "none";
-        return;
+    function updateCartBar() {
+      const { count, total } = getCartTotals();
+      const bar = document.getElementById("floatingCart");
+      if (count > 0) {
+        bar.classList.add("visible");
+        document.getElementById("cartCountLabel").textContent = `${count} Item${count > 1 ? 's' : ''} Selected`;
+        document.getElementById("cartTotalLabel").textContent = `₹${total}`;
+      } else {
+        bar.classList.remove("visible");
       }
-
-      let totalQty = 0;
-      let grandTotal = 0;
-      let html = "";
-
-      entries.forEach(({ item, qty }) => {
-        const lineAmt = Number(item.price) * qty;
-        totalQty += qty;
-        grandTotal += lineAmt;
-        html += `<div class="summary-row"><span>${qty} x ${item.name}</span><strong>₹${lineAmt.toFixed(2)}</strong></div>`;
-      });
-
-      html += `<div class="summary-total"><span>Total Payable</span><span>₹${grandTotal.toFixed(2)}</span></div>`;
-      box.innerHTML = html;
-
-      document.getElementById("stickyCount").textContent = `${totalQty} Item${totalQty > 1 ? "s" : ""} Added`;
-      document.getElementById("stickyTotal").textContent = `₹${grandTotal.toFixed(2)}`;
-      sticky.style.display = "flex";
     }
 
-    function submitWhatsAppOrder() {
-      const entries = Object.keys(cart).map(id => {
-        const it = activeItems.find(x => x.id === id);
-        return it ? { item: it, qty: cart[id] } : null;
-      }).filter(Boolean);
-
-      if (!entries.length) {
-        alert("Please add at least one item from the menu.");
-        return;
+    function toggleAddressField() {
+      const type = document.getElementById("orderType").value;
+      const addrGroup = document.getElementById("addressGroup");
+      const addrInput = document.getElementById("custAddress");
+      if (type === "Local Home Delivery") {
+        addrGroup.style.display = "block";
+        addrInput.required = true;
+      } else {
+        addrGroup.style.display = "none";
+        addrInput.required = false;
       }
-
-      const name = (document.getElementById("custName").value || "").trim();
-      const mobile = (document.getElementById("custMobile").value || "").replace(/\D/g, "").slice(-10);
-      const oType = document.getElementById("orderType").value;
-      const note = (document.getElementById("orderNote").value || "").trim() || "None";
-
-      if (!name) {
-        alert("Please enter your name.");
-        return;
-      }
-      if (mobile.length !== 10) {
-        alert("Please enter a valid 10-digit mobile number.");
-        return;
-      }
-
-      let grandTotal = 0;
-      const itemLines = entries.map(({ item, qty }) => {
-        const sub = Number(item.price) * qty;
-        grandTotal += sub;
-        return `- ${qty} x ${item.name} = Rs.${sub.toFixed(2)}`;
-      }).join("\n");
-
-      const webRef = "WEB-" + String(Date.now()).slice(-5);
-      const msg = [
-        `SP-WEB-ORDER | Ref: ${webRef}`,
-        `Customer: ${name}`,
-        `Mobile: ${mobile}`,
-        `Type: ${oType}`,
-        `Note/Table: ${note}`,
-        `Items:`,
-        itemLines,
-        `Grand Total: Rs.${grandTotal.toFixed(2)}`
-      ].join("\n");
-
-      const targetPhone = (menuData.whatsappOrderPhone || "918823882888").replace(/\D/g, "");
-      const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank");
     }
 
-    catSelect.addEventListener("change", renderMenu);
-    document.getElementById("searchInput").addEventListener("input", renderMenu);
-    renderMenu();
-  </script>
-</body>
-</html>
+    function openCheckoutModal() {
+      const { total, lines } = getCartTotals();
+      if (lines.length === 0) return;
+
+      const summaryHtml = lines.map(l => `
+        <div class="order-summary-row">
+          <span>${l.name} × ${l.qty}</span>
+          <span>₹${l.sub}</span>
+        </div>
+      `).join("") + `
+        <div class="order-total-row">
+          <span>Total Prepaid Amount</span>
+          <span>₹${total}</span>
+        </div>
+      `;
+      document.getElementById("checkoutSummary").innerHTML = summaryHtml;
+      document.getElementById("payAmountText").textContent = `₹${total}`;
+
+      // Build Dynamic UPI URI & QR Code with exact Order Amount
+      const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.MERCHANT_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent("Swastha Pyala Order")}`;
+      document.getElementById("upiDeepLink").href = upiUri;
+      document.getElementById("dynamicQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function submitWhatsAppOrder(e) {
+      e.preventDefault();
+      const { total, lines } = getCartTotals();
+      if (lines.length === 0) return;
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const type = document.getElementById("orderType").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("upiRefInput").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      // Save customer details locally for repeat convenience
+      try {
+        localStorage.setItem("sp_member_profile", JSON.stringify({ name, phone }));
+      } catch (err) {}
+
+      const itemLines = lines.map((l, idx) => `${idx + 1}. ${l.name} x${l.qty} = ₹${l.sub}`).join("\n");
+      const msg =
+`*NEW PREPAID ONLINE ORDER — SWASTHA PYALA*
+----------------------------------
+*Customer:* ${name}
+*Mobile:* ${phone}
+*Order Type:* ${type}${address ? `\n*Address:* ${address}` : ""}  *Order Items:* ${itemLines}  *Total Paid:* ₹${total} *UPI Ref / UTR:* ${utr}${notes ? `\n*Instructions:* ${notes}` : ""}
+----------------------------------
+Please verify UPI payment & confirm preparation time.`;
+
+      window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      closeCheckoutModal();
+    }
+
+    // Membership Lead Generation Functions
+    function openMemberModal() {
+      document.getElementById("memberModal").classList.add("open");
+    }
+    function closeMemberModal() {
+      document.getElementById("memberModal").classList.remove("open");
+    }
+
+    function submitMemberLead(e) {
+      e.preventDefault();
+      const name = document.getElementById("memName").value.trim();
+      const phone = document.getElementById("memPhone").value.trim();
+      const area = document.getElementById("memArea").value.trim() || "Not specified";
+      const dob = document.getElementById("memDob").value || "Not specified";
+      const pref = document.getElementById("memPref").value;
+
+      try {
