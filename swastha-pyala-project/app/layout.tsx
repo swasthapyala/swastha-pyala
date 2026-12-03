@@ -15,7 +15,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Swastha Pyala Cafe & Restaurant Mhow | Swasthya Kadha, Millets & Healthy Food',
   description:
-    'Swastha Pyala Cafe & Restaurant in Gawali Palasia, Mhow (Indore) serves Ayurvedic kadhas, millet khichdi, besan chilla, sprouts, and refined-sugar-free healthy meals. Order online or visit near Parsi ki Tekri.',
+    'Swastha Pyala Wellness Cafe & Restaurant, Rudraksh Verma Complex, Rau Mandleshwar Road (Near Parsi Ki Tekri) Mhow (Indore) serves Ayurvedic kadhas for daily health, millet khichdi, besan chilla, sprouts, and refined-sugar-free healthy meals. Order online or visit Main Branch.',
   keywords: [
     'Swastha Pyala',
     'Swasthya',
@@ -28,6 +28,20 @@ export const metadata: Metadata = {
     'Restaurant near Parsi ki Tekri Mhow',
     'Gawali Palasia cafe',
     'Khichdi and sprouts Mhow',
+    'Gym Diet in Mhow Indore',
+    'Natural Detox Drinks',
+    'Sprouts',
+    'Gud Chai',
+    'Winter Special Chai & Coffee',
+    'Wellness Consultant',
+    'Yoga Tharapy',
+    'swasthapyala',
+    'Desi Cow Ghee Recipe',
+    'No Sugar No Refind Concept',
+    'Health Tips',
+    'Chilla',
+    'Paratha',
+    'Healthy Salad',
   ],
   alternates: {
     canonical: 'https://www.swasthapyala.in',
