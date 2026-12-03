@@ -773,11 +773,8 @@
       MERCHANT_NAME: "Swastha Pyala Cafe"
     };
 
-    // Common-Sense Rule:
-    // - `cupLogo: { x: 50, y: 58 }` is set ONLY on upright cups/glasses with clear center space.
-    // - Food plates, bowls, khichdi, chilla, paratha, dal, snacks have NO overlaid logo.
     const MASTER_MENU = [
-      // 1. Fresh Juices (Fruit + Glass of Juice)
+      // 1. Fresh Juices
       {
         id: "as-1",
         category: "Fresh Juices",
@@ -1061,7 +1058,7 @@
         benefits: "Powerful anti-inflammatory Haldi Doodh; strengthens joints & promotes deep sleep."
       },
 
-      // 4. Nutritious Bowls & Khichdi (Genuine Khichdi & Bowl Photos — No Logo Overlaid)
+      // 4. Nutritious Bowls & Khichdi
       {
         id: "nb-1",
         category: "Nutritious Bowls & Khichdi",
@@ -1598,13 +1595,11 @@
       document.getElementById("checkoutModal").classList.remove("open");
     }
 
- window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-   clearCart();
-   document.getElementById("upiRefInput").value = "";
-   document.getElementById("orderNotes").value = "";
-   closeCheckoutModal();
-   alert("✅ आपका ऑर्डर WhatsApp पर भेज दिया गया है! Swastha Pyala किचन जल्द ही पुष्टि करेगा।");
- }
+    function submitWhatsAppOrder(e) {
+      e.preventDefault();
+      const { total, lines } = getCartTotals();
+      if (lines.length === 0) return;
+
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const type = document.getElementById("orderType").value;
@@ -1633,7 +1628,13 @@ ${itemLines}
 Please verify UPI payment & confirm preparation time.`;
 
       window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      // ऑर्डर लगते ही कार्ट, UTR बॉक्स और नीचे वाली हरी पट्टी को तुरंत साफ़ करें
+      clearCart();
+      document.getElementById("upiRefInput").value = "";
+      document.getElementById("orderNotes").value = "";
       closeCheckoutModal();
+      alert("✅ आपका ऑर्डर WhatsApp पर भेज दिया गया है! Swastha Pyala किचन जल्द ही पुष्टि करेगा।");
     }
 
     function openMemberModal() {
