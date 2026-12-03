@@ -252,19 +252,17 @@
       transform: scale(1.04);
     }
 
-    /* Custom Branded Logo Printed Directly on Upright Cup / Glass */
+    /* Custom Branded Logo Placed ONLY on Upright Cup / Glass Center */
     .cup-printed-logo {
       position: absolute;
-      left: 50%;
-      top: 56%;
       transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 3px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2.5px;
       object-fit: contain;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22);
       pointer-events: none;
       z-index: 2;
     }
@@ -775,18 +773,19 @@
       MERCHANT_NAME: "Swastha Pyala Cafe"
     };
 
-    // Genuine Natural Restaurant Photography Matched Strictly to Each Dish Name
-    // brandCup: true places the Swastha Pyala logo onto upright cups/glasses
+    // Common-Sense Rule:
+    // - `cupLogo: { x: 50, y: 58 }` is set ONLY on upright cups/glasses with clear center space.
+    // - Food plates, bowls, khichdi, chilla, paratha, dal, snacks have NO overlaid logo.
     const MASTER_MENU = [
-      // 1. Fresh Juices
+      // 1. Fresh Juices (Fruit + Glass of Juice)
       {
         id: "as-1",
         category: "Fresh Juices",
         portion: "250 ml",
         name: "Fresh Apple Juice",
         price: 90,
-        brandCup: true,
-        image: "https://images.unsplash.com/photo-1576673442511-7e39b6545c87?auto=format&fit=crop&w=800&q=80",
+        cupLogo: { x: 50, y: 60 },
+        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
         desc: "100% pure cold-pressed Kashmiri apples with zero added sugar or preservatives.",
         benefits: "Rich in soluble fiber (pectin) & polyphenols; supports heart health and natural stamina."
       },
@@ -796,7 +795,6 @@
         portion: "250 ml",
         name: "Fresh Sugarcane Juice [1/3 Ganna]",
         price: 30,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=800&q=80",
         desc: "Hygienically crushed fresh sugarcane juice with ginger, lemon & rock salt.",
         benefits: "Instant natural electrolyte energy, cools liver heat & supports kidney function."
@@ -807,7 +805,7 @@
         portion: "250 ml",
         name: "Fresh Mosambi Juice",
         price: 70,
-        brandCup: true,
+        cupLogo: { x: 49, y: 60 },
         image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=800&q=80",
         desc: "Freshly squeezed sweet lime (Mosambi) juice with black salt and zero ice dilution.",
         benefits: "High in Vitamin C; boosts immunity, aids digestion & hydrates skin."
@@ -818,7 +816,7 @@
         portion: "250 ml",
         name: "Fresh Papaya Wellness Juice",
         price: 70,
-        brandCup: true,
+        cupLogo: { x: 50, y: 58 },
         image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=800&q=80",
         desc: "Ripe farm papaya blended smooth with a dash of lemon and roasted cumin.",
         benefits: "Contains natural papain enzyme for clean gut digestion, acidity relief & glowing skin."
@@ -829,9 +827,8 @@
         portion: "250 ml",
         name: "Fresh Muskmelon Cooler Juice",
         price: 80,
-        brandCup: true,
-        image: "https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=800&q=80",
-        desc: "Chilled sweet muskmelon (Kharbuja) pure nectar with natural aroma.",
+        image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=800&q=80",
+        desc: "Chilled sweet muskmelon (Kharbuja) pure nectar served in a tall glass.",
         benefits: "90% hydrating water content, rich in potassium & cools body heat."
       },
       {
@@ -840,8 +837,7 @@
         portion: "250 ml",
         name: "Fresh Watermelon Juice",
         price: 95,
-        brandCup: true,
-        image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=800&q=80",
         desc: "Cold-pressed red watermelon juice with fresh mint leaves & Himalayan pink salt.",
         benefits: "Rich in lycopene & citrulline; relieves muscle fatigue and keeps body hydrated."
       },
@@ -851,7 +847,6 @@
         portion: "250 ml",
         name: "Pure Pineapple Juice",
         price: 105,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=800&q=80",
         desc: "Tangy-sweet fresh pineapple cold-pressed without artificial syrup.",
         benefits: "Packed with bromelain enzyme to reduce inflammation & improve protein digestion."
@@ -862,7 +857,6 @@
         portion: "250 ml",
         name: "Mixed Fruit Power Juice",
         price: 115,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80",
         desc: "Nutrient-dense blend of apple, pomegranate, mosambi & pineapple.",
         benefits: "All-in-one multivitamin & antioxidant boost for daily energy and recovery."
@@ -873,20 +867,19 @@
         portion: "250 ml",
         name: "100% Pure Pomegranate Juice",
         price: 150,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=800&q=80",
         desc: "Pure ruby-red Anar pearls pressed fresh—zero water, zero sugar added.",
         benefits: "Increases natural hemoglobin, improves blood circulation & protects heart health."
       },
 
-      // 2. Aarogya Kadha (Upright Cups with Swastha Pyala Logo)
+      // 2. Aarogya Kadha
       {
         id: "ak-1",
         category: "Aarogya Kadha",
         portion: "150 ml",
         name: "Swastha Raksha Kadha",
         price: 60,
-        brandCup: true,
+        cupLogo: { x: 48, y: 58 },
         image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80",
         desc: "Signature Ayurvedic decoction of Tulsi, Giloy, Mulethi, black pepper & organic jaggery.",
         benefits: "Builds strong daily immunity against viral infections and throat congestion."
@@ -897,9 +890,8 @@
         portion: "150 ml",
         name: "Digestive Herbal Tea",
         price: 50,
-        brandCup: true,
-        image: "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=800&q=80",
-        desc: "Soothing infusion of roasted fennel (Saunf), Ajwain, cumin, mint & dry ginger.",
+        image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80",
+        desc: "Soothing cup of roasted fennel (Saunf), Ajwain, cumin, mint & dry ginger.",
         benefits: "Relieves gas, bloating & acidity instantly while strengthening digestive fire."
       },
       {
@@ -908,7 +900,6 @@
         portion: "150 ml",
         name: "Immunity Booster Kadha",
         price: 60,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80",
         desc: "Potent blend of Ashwagandha, Tulsi, cinnamon, clove & organic jaggery.",
         benefits: "Enhances respiratory strength, reduces stress & supports white blood cell defense."
@@ -919,20 +910,18 @@
         portion: "150 ml",
         name: "Fever & Fatigue Reliever Kadha",
         price: 80,
-        brandCup: true,
-        image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=800&q=80",
         desc: "Concentrated Giloy, Chirayata, dry ginger & black pepper herbal decoction.",
         benefits: "Helps clear body ache, post-viral weakness & restores natural vitality."
       },
 
-      // 3. Chai, Coffee & Healthy Beverages (Authentic Milk Chai, Artisan Coffee, Sattu & Sabja Lemonade)
+      // 3. Chai, Coffee & Healthy Beverages
       {
         id: "sc-1",
         category: "Chai, Coffee & Healthy Beverages",
         portion: "150 ml",
         name: "Winter Immunity Masala Chai (Milk)",
         price: 40,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=800&q=80",
         desc: "Creamy farm-milk masala chai brewed with fresh ginger, cinnamon, clove, black pepper & jaggery.",
         benefits: "Keeps body warm, clears sinus & energizes without white sugar crash."
@@ -943,7 +932,7 @@
         portion: "150 ml",
         name: "Royal Kesar Winter Masala Chai (Milk)",
         price: 60,
-        brandCup: true,
+        cupLogo: { x: 50, y: 62 },
         image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80",
         desc: "Rich milk chai infused with pure Kashmiri saffron (Kesar), crushed cardamom & organic jaggery.",
         benefits: "Mood-lifting, rich in antioxidants & improves blood circulation."
@@ -954,7 +943,6 @@
         portion: "150 ml",
         name: "Summer Cooling Herbal Masala Chai",
         price: 40,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80",
         desc: "Light milk chai brewed with cooling fennel (Saunf), green cardamom & rose petals.",
         benefits: "Prevents acidity and body heat while giving gentle refreshment."
@@ -965,7 +953,6 @@
         portion: "150 ml (Full) / 75 ml (Half)",
         name: "Regular Fresh Ginger Milk Chai",
         price: 25,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=800&q=80",
         desc: "Classic homestyle Adrak Milk Chai brewed fresh with crushed ginger root. (Half 75ml @ ₹15)",
         benefits: "Soothes throat, aids digestion & relieves mental tiredness."
@@ -976,7 +963,7 @@
         portion: "150 ml (Full) / 75 ml (Half)",
         name: "Desi Jaggery Masala Milk Chai",
         price: 35,
-        brandCup: true,
+        cupLogo: { x: 50, y: 62 },
         image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80",
         desc: "100% refined-sugar-free Gud Milk Chai made with chemical-free organic jaggery. (Half @ ₹20)",
         benefits: "Rich in natural iron & minerals; diabetic-conscious guilt-free chai."
@@ -987,7 +974,6 @@
         portion: "150 ml",
         name: "Desi Cardamom Claypot Kulhad Chai",
         price: 35,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80",
         desc: "Aromatic green Elaichi milk tea served hot in an authentic baked clay kulhad.",
         benefits: "Alkaline earthen aroma neutralizes acidity & freshens breath."
@@ -998,7 +984,7 @@
         portion: "150 ml",
         name: "Artisan Jaggery Hot Filter Coffee",
         price: 55,
-        brandCup: true,
+        cupLogo: { x: 48, y: 62 },
         image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
         desc: "Rich roasted South Indian coffee decoction frothed with pure farm milk & organic jaggery.",
         benefits: "Zero white sugar; boosts alertness, antioxidants & mental focus cleanly."
@@ -1009,7 +995,6 @@
         portion: "150 ml",
         name: "Cinnamon & Cardamom Black Artisan Coffee",
         price: 45,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
         desc: "Pure single-origin roasted coffee brewed with Ceylon cinnamon & green cardamom.",
         benefits: "Zero calories, enhances metabolism & supports liver health."
@@ -1020,7 +1005,6 @@
         portion: "150 ml",
         name: "Jaggery Lemon Tea",
         price: 30,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80",
         desc: "Milk-free zesty lemon tea sweetened with organic jaggery & black salt.",
         benefits: "Detoxifies liver, boosts metabolism & aids weight management."
@@ -1031,7 +1015,6 @@
         portion: "150 ml",
         name: "Sattvic Tulsi & Honey Green Tea",
         price: 40,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=800&q=80",
         desc: "Whole-leaf green tea steeped with fresh Tulsi leaves & raw forest honey.",
         benefits: "High EGCG antioxidants; burns fat, calms stress & improves focus."
@@ -1042,7 +1025,6 @@
         portion: "250 ml",
         name: "Honey Mint Lemonade",
         price: 40,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
         desc: "Fresh lemon juice, crushed garden mint, roasted jeera & pure honey.",
         benefits: "Zero white sugar; instant electrolyte hydration & vitamin C boost."
@@ -1053,7 +1035,7 @@
         portion: "250 ml",
         name: "Sattu Energy Cool Drink",
         price: 40,
-        brandCup: true,
+        cupLogo: { x: 50, y: 58 },
         image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80",
         desc: "Traditional roasted chana sattu shaken with lemon, mint, roasted cumin & rock salt.",
         benefits: "Desi protein superfood; prevents heatstroke & gives sustained energy."
@@ -1064,7 +1046,6 @@
         portion: "250 ml",
         name: "Refreshing Sabja Seeds Lemonade",
         price: 50,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=800&q=80",
         desc: "Soaked sweet basil seeds (Sabja) floating in chilled honey-lemon cooler.",
         benefits: "Natural body coolant, rich in omega-3 & keeps stomach full."
@@ -1075,20 +1056,19 @@
         portion: "200 ml",
         name: "Almond Milk / Golden Turmeric Latte",
         price: 80,
-        brandCup: true,
         image: "https://images.unsplash.com/photo-1578020190125-f4f7c18bc9cb?auto=format&fit=crop&w=800&q=80",
         desc: "Warm golden turmeric milk (Haldi Doodh) simmered with almond milk, black pepper, cardamom & jaggery.",
         benefits: "Powerful anti-inflammatory Haldi Doodh; strengthens joints & promotes deep sleep."
       },
 
-      // 4. Nutritious Bowls & Khichdi (Genuine Khichdi & Salad Bowl Photos — No Paneer or Samosa!)
+      // 4. Nutritious Bowls & Khichdi (Genuine Khichdi & Bowl Photos — No Logo Overlaid)
       {
         id: "nb-1",
         category: "Nutritious Bowls & Khichdi",
         portion: "300 gm",
         name: "Sukoon Ki Khichdi Classic Moong Dal",
         price: 115,
-        image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
         desc: "Comforting yellow moong dal & unpolished rice slow-cooked with turmeric, cumin & pure cow ghee.",
         benefits: "Lightest on stomach, detoxifies gut & provides balanced amino acids."
       },
@@ -1098,7 +1078,7 @@
         portion: "300 gm",
         name: "Premium Dry Fruit & Veggie Khichdi",
         price: 160,
-        image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
         desc: "Royal wholesome khichdi loaded with farm veggies, cashews, almonds, raisins & desi ghee.",
         benefits: "Complete energy & micronutrient meal rich in healthy fats, fiber & protein."
       },
@@ -1108,7 +1088,7 @@
         portion: "300 gm",
         name: "Millet Dalia / Bajra-Jowar Khichdi",
         price: 130,
-        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1517673400267-0251440c45dc?auto=format&fit=crop&w=800&q=80",
         desc: "Coarse pearl millet (Bajra), sorghum (Jowar) & moong dal cooked with pure ghee.",
         benefits: "Low glycemic index (ideal for diabetics), high fiber & strengthens bones."
       },
@@ -1118,7 +1098,7 @@
         portion: "300 gm",
         name: "Palak Lasooni Moong Dal Khichdi",
         price: 115,
-        image: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
         desc: "Fresh green spinach puree & roasted garlic tempered in desi ghee over moong dal khichdi.",
         benefits: "High in natural iron, folate & heart-protective garlic allicin."
       },
@@ -1128,7 +1108,7 @@
         portion: "250 gm",
         name: "Sabudana Falahari Khichdi",
         price: 95,
-        image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
         desc: "Non-sticky tapioca pearls tossed with roasted peanuts, curry leaves, lemon & Sendha Namak.",
         benefits: "100% gluten-free Satvik fasting meal; instant carbohydrates & clean energy."
       },
@@ -1143,7 +1123,7 @@
         benefits: "Live enzymes, high plant protein & antioxidants for weight loss and stamina."
       },
 
-      // 5. Chilla & Parathas (Round Golden Chillas + Single Half Paratha vs Double Full Paratha!)
+      // 5. Chilla & Parathas
       {
         id: "cp-1",
         category: "Chilla & Parathas",
@@ -1170,7 +1150,7 @@
         portion: "120 gm - 1 Pc",
         name: "Oats & Veggie Crunch Chilla",
         price: 95,
-        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
         desc: "Rolled oats & besan round tawa chilla packed with grated veggies and fresh coriander.",
         benefits: "Rich in heart-healthy soluble fiber; helps manage cholesterol & weight."
       },
@@ -1200,7 +1180,7 @@
         portion: "150 gm - 1 Pc",
         name: "Paneer Stuffed Desi Ghee Paratha",
         price: 90,
-        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80",
         desc: "Soft whole-wheat paratha stuffed with fresh grated cottage cheese, ginger & coriander.",
         benefits: "High calcium & protein meal for muscle repair and growing kids."
       },
@@ -1322,7 +1302,7 @@
         portion: "220 gm",
         name: "Indori Steamed Poha",
         price: 50,
-        image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
         desc: "Steam-cooked flattened rice with fennel, curry leaves, peanuts, pomegranate & Indori sev.",
         benefits: "Steam-cooked (not fried), rich in iron & probiotic easy-digest carbs."
       },
@@ -1415,7 +1395,7 @@
       "Fresh Juices": { img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=200&q=80" },
       "Aarogya Kadha": { img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" },
       "Chai, Coffee & Healthy Beverages": { img: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=200&q=80" },
-      "Nutritious Bowls & Khichdi": { img: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=200&q=80" },
+      "Nutritious Bowls & Khichdi": { img: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=200&q=80" },
       "Chilla & Parathas": { img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=200&q=80" },
       "Meals & Kitchen Dishes": { img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=200&q=80" },
       "Roasted Healthy Snacks": { img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=200&q=80" }
@@ -1491,11 +1471,14 @@
 
       grid.innerHTML = filtered.map(item => {
         const qty = cart[item.id] || 0;
+        const logoHtml = item.cupLogo
+          ? `<img class="cup-printed-logo" style="left:${item.cupLogo.x}%; top:${item.cupLogo.y}%;" src="/icon.png" alt="Swastha Pyala" onerror="this.style.display='none'" />`
+          : "";
         return `
           <div class="menu-card">
             <div class="card-img-wrap">
               <img class="dish-photo" src="${item.image}" alt="${item.name}" loading="lazy" />
-              ${item.brandCup ? `<img class="cup-printed-logo" src="/icon.png" alt="Swastha Pyala" onerror="this.style.display='none'" />` : ""}
+              ${logoHtml}
               <span class="veg-badge"><span class="veg-dot"></span> PURE VEG</span>
               ${item.portion ? `<span class="portion-pill">${item.portion}</span>` : ""}
               <span class="cat-pill">${item.category}</span>
