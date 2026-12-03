@@ -1,14 +1,14 @@
 export const site = {
   name: 'Swastha Pyala',
-  fullName: 'Swastha Pyala Cafe & Restaurant',
+  fullName: 'Swastha Pyala Wellness Cafe & Restaurant',
   tagline: 'Health • Vitality • Prosperity',
-  phone: '+91 79870 11696',
-  phoneHref: 'tel:+917987011696',
-  altPhone: '+91 88238 82888',
+  phone: '+91 8823882888',
+  phoneHref: 'tel:+91-8823882888',
+  altPhone: '+91 7987011696',
   altPhoneHref: 'tel:+918823882888',
-  whatsapp: '917987011696',
-  website: 'www.digiaves.in',
-  websiteHref: 'https://www.digiaves.in',
+  whatsapp: '918823882888',
+  website: 'www.swasthapyala.in',
+  websiteHref: 'www.digiaves.in',
   social: '@swasthapyala',
   socialHref: 'https://www.instagram.com/swasthapyala',
   payments: 'UPI & PhonePe accepted',
@@ -17,8 +17,8 @@ export const site = {
   mapsHref:
     'https://maps.google.com/?q=Rudraksh+Verma+Complex+Rau+Mandleshwar+Road+Gawali+Palasiya+Mhow+Indore',
   hours: [
-    { days: 'Monday – Friday', time: '8:00\u00A0AM – 9:30\u00A0PM' },
-    { days: 'Saturday & Sunday', time: '7:00\u00A0AM – 10:00\u00A0PM' },
+    { days: 'Monday – Friday', time: '9:00\u00A0AM – 9:00\u00A0PM' },
+    { days: 'Saturday & Sunday', time: '8:00\u00A0AM – 10:00\u00A0PM' },
   ],
 }
 
