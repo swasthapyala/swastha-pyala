@@ -1598,16 +1598,13 @@
       document.getElementById("checkoutModal").classList.remove("open");
     }
 
-   window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-      
-      // ऑर्डर लगते ही कार्ट, UTR बॉक्स और नीचे वाली हरी पट्टी को तुरंत साफ़ करें
-      clearCart();
-      document.getElementById("upiRefInput").value = "";
-      document.getElementById("orderNotes").value = "";
-      closeCheckoutModal();
-      alert("✅ आपका ऑर्डर WhatsApp पर भेज दिया गया है! Swastha Pyala किचन जल्द ही पुष्टि करेगा।");
-    }
-
+ window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+   clearCart();
+   document.getElementById("upiRefInput").value = "";
+   document.getElementById("orderNotes").value = "";
+   closeCheckoutModal();
+   alert("✅ आपका ऑर्डर WhatsApp पर भेज दिया गया है! Swastha Pyala किचन जल्द ही पुष्टि करेगा।");
+ }
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const type = document.getElementById("orderType").value;
