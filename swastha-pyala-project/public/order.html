@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Online | Swastha Pyala Wellness Cafe & Restaurant</title>
+  <title>Order Online | Swastha Pyala Cafe & Restaurant</title>
   <link rel="icon" href="/icon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,10 @@
       --beige: #EDE1C7;
       --cream: #FAF6EE;
       --saffron: #E07A2B;
-      --text-dark: #1E2923;
-      --text-muted: #5A6860;
+      --text-dark: #1A241E;
+      --text-muted: #526158;
       --card-bg: #FFFFFF;
-      --border: #DFD3BA;
+      --border: #E2D6BE;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +30,7 @@
       padding-bottom: 110px;
     }
 
-    /* Top Sticky Header */
+    /* Sticky Top Navigation */
     .top-bar {
       position: sticky;
       top: 0;
@@ -38,10 +38,10 @@
       background: var(--deep-green);
       color: #fff;
       padding: 12px 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
     }
     .top-bar-inner {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -56,12 +56,12 @@
       background: rgba(255,255,255,0.16);
       color: #fff;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.3);
-      transition: background 0.2s;
+      border: 1px solid rgba(255,255,255,0.35);
+      transition: all 0.2s;
     }
     .back-btn:hover { background: rgba(255,255,255,0.28); }
 
@@ -71,8 +71,8 @@
       gap: 10px;
     }
     .brand-title img {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #fff;
       padding: 2px;
@@ -80,138 +80,257 @@
     }
     .brand-title h1 {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       letter-spacing: 0.3px;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      display: block;
     }
 
     .member-cta-btn {
       background: var(--saffron);
       color: #fff;
       border: none;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+      transition: transform 0.15s;
     }
-    .member-cta-btn:hover { opacity: 0.92; }
+    .member-cta-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
     /* Container */
     .container {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 18px 16px;
     }
 
-    /* Info & Membership Banner */
+    /* Wellness Club Banner */
     .promo-banner {
-      background: linear-gradient(135deg, var(--beige) 0%, #F7EFE0 100%);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+      background: linear-gradient(135deg, var(--beige) 0%, #F9F2E3 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .promo-banner h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--deep-green);
+      margin-bottom: 3px;
     }
     .promo-banner p {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--text-dark);
-      line-height: 1.4;
+      line-height: 1.45;
     }
-    .promo-banner strong { color: var(--deep-green); }
 
-    /* Search & Category Tabs */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
     }
     .search-input {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
+      padding: 13px 18px 13px 44px;
+      border-radius: 12px;
       border: 1.5px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .search-input:focus { outline: none; border-color: var(--teal); }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+    }
 
-    .cat-tabs {
+    /* Zomato-Style Visual Category Icons Strip */
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--deep-green);
+      margin-bottom: 12px;
+    }
+    .cat-icons-strip {
       display: flex;
-      gap: 8px;
+      gap: 14px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding: 4px 2px 14px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
     }
-    .cat-tab {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+    .cat-icon-card {
+      min-width: 108px;
       background: #fff;
-      color: var(--text-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
       cursor: pointer;
-      white-space: nowrap;
+      transition: all 0.2s;
+      flex-shrink: 0;
     }
-    .cat-tab.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
+    .cat-icon-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .cat-icon-card.active {
+      border-color: var(--deep-green);
+      background: var(--beige);
+      box-shadow: 0 4px 12px rgba(0,112,70,0.15);
+    }
+    .cat-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 7px;
+      object-fit: cover;
+      border: 2px solid var(--teal);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+    .cat-icon-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
     }
 
-    /* Menu Grid */
+    /* Zomato-Style Rich Menu Cards Grid */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
     }
     .menu-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .item-cat {
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    }
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      background: var(--beige);
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .veg-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.95);
+      color: var(--deep-green);
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--teal);
       font-weight: 700;
-      margin-bottom: 4px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .veg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0F8A3C;
+      display: inline-block;
+    }
+    .cat-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
     }
     .item-name {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       color: var(--text-dark);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .item-desc {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    /* Health Benefits Highlight Box */
+    .benefits-box {
+      background: #F1F8F5;
+      border-left: 3.5px solid var(--deep-green);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+      font-size: 0.81rem;
+      color: #164A32;
       line-height: 1.4;
     }
+    .benefits-box strong {
+      color: var(--deep-green);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
     .item-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px dashed var(--border);
     }
     .item-price {
-      font-size: 1.05rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--deep-green);
     }
@@ -219,29 +338,33 @@
       background: var(--deep-green);
       color: #fff;
       border: none;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,112,70,0.25);
     }
+    .add-btn:hover { background: #005836; }
+
     .qty-box {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       background: var(--beige);
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 5px 12px;
+      border-radius: 10px;
       font-weight: 700;
+      border: 1px solid var(--border);
     }
     .qty-btn {
       background: var(--deep-green);
       color: #fff;
       border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      font-size: 1rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 1.05rem;
       cursor: pointer;
     }
 
@@ -252,15 +375,15 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 720px;
+      max-width: 760px;
       background: var(--deep-green);
       color: #fff;
       padding: 14px 20px;
-      border-radius: 14px;
+      border-radius: 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
       z-index: 60;
     }
     .floating-cart.visible { display: flex; }
@@ -268,18 +391,18 @@
       background: var(--saffron);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       cursor: pointer;
     }
 
-    /* Modals (Checkout & Become a Member) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      background: rgba(0,0,0,0.6);
       display: none;
       align-items: center;
       justify-content: center;
@@ -291,12 +414,12 @@
     .modal-card {
       background: #fff;
       width: 100%;
-      max-width: 480px;
-      border-radius: 16px;
+      max-width: 490px;
+      border-radius: 18px;
       padding: 22px;
       max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.28);
     }
     .modal-header {
       display: flex;
@@ -314,7 +437,7 @@
     .close-modal {
       background: none;
       border: none;
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       cursor: pointer;
       color: var(--text-muted);
     }
@@ -335,7 +458,6 @@
       font-family: inherit;
     }
 
-    /* Payment Box inside Checkout */
     .payment-box {
       background: var(--cream);
       border: 1.5px solid var(--teal);
@@ -350,13 +472,13 @@
       margin-bottom: 6px;
     }
     .qr-img {
-      width: 180px;
-      height: 180px;
+      width: 185px;
+      height: 185px;
       margin: 8px auto;
       display: block;
       border: 4px solid #fff;
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     .upi-app-btn {
       display: inline-block;
@@ -425,7 +547,10 @@
       <a href="/" class="back-btn">← Back to Home</a>
       <div class="brand-title">
         <img src="/icon.png" alt="Swastha Pyala" onerror="this.style.display='none'" />
-        <h1>Swastha Pyala Online Order</h1>
+        <div>
+          <h1>Swastha Pyala Cafe &amp; Restaurant</h1>
+          <span class="brand-sub">Wholesome Food • Ayurvedic Kadhas • Zero-Sugar Treats</span>
+        </div>
       </div>
       <button type="button" class="member-cta-btn" onclick="openMemberModal()">🌟 Become a Member</button>
     </div>
@@ -434,17 +559,22 @@
   <main class="container">
     <!-- Membership & Prepaid Notice Banner -->
     <div class="promo-banner">
-      <p>
-        <strong>Zero-Commission Direct Cafe Order:</strong> Freshly prepared after UPI payment confirmation. Join our <strong>Swastha Pyala Wellness Club</strong> for festive discounts &amp; free herbal kadha offers!
-      </p>
-      <button type="button" class="member-cta-btn" onclick="openMemberModal()">Join Free &amp; Get Offers →</button>
+      <div>
+        <h2>Eat Pure, Stay Healthy — Direct Cafe Kitchen Order</h2>
+        <p>Every dish is freshly cooked with desi ghee, millets &amp; organic jaggery after UPI payment confirmation.</p>
+      </div>
+      <button type="button" class="member-cta-btn" onclick="openMemberModal()">🌟 Join Wellness Club (Free) →</button>
     </div>
 
-    <!-- Search & Categories -->
-    <div class="controls">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search khichdi, chilla, kadha, millet meals..." oninput="renderMenu()" />
-      <div class="cat-tabs" id="catTabs"></div>
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by dish or health benefit (e.g., immunity, digestion, diabetes, khichdi, kadha)..." oninput="renderMenu()" />
     </div>
+
+    <!-- Zomato-Style Visual Category Icons -->
+    <h2 class="section-heading">Explore Wholesome Categories</h2>
+    <div class="cat-icons-strip" id="catIconsStrip"></div>
 
     <!-- Menu Items Grid -->
     <div class="menu-grid" id="menuGrid"></div>
@@ -453,8 +583,8 @@
   <!-- Floating Bottom Cart Bar -->
   <div class="floating-cart" id="floatingCart">
     <div>
-      <div style="font-size: 0.82rem; opacity: 0.9;" id="cartCountLabel">0 Items Selected</div>
-      <div style="font-size: 1.15rem; font-weight: 700;" id="cartTotalLabel">₹0</div>
+      <div style="font-size: 0.82rem; opacity: 0.92;" id="cartCountLabel">0 Items Selected</div>
+      <div style="font-size: 1.2rem; font-weight: 700;" id="cartTotalLabel">₹0</div>
     </div>
     <button type="button" class="checkout-trigger" onclick="openCheckoutModal()">Pay &amp; Place Order →</button>
   </div>
@@ -525,7 +655,7 @@
         <button type="button" class="close-modal" onclick="closeMemberModal()">&times;</button>
       </div>
       <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
-        Register free to receive VIP wellness meal offers, festive coupons, and a complimentary Ayurvedic Kadha on your birthday!
+        Join our VIP Wellness Family for free! Get seasonal health diet tips, festive discounts, and a complimentary Ayurvedic Kadha on your birthday.
       </p>
       <form onsubmit="submitMemberLead(event)">
         <div class="form-group">
@@ -559,27 +689,136 @@
   </div>
 
   <script>
-    // =========================================================
-    // CONFIGURATION: Update your Merchant UPI ID here if needed
-    // =========================================================
     const CONFIG = {
       WHATSAPP_NUMBER: "918823882888",
-      UPI_ID: "9707050090m1@pnb", // <-- Replace with your exact PhonePe/GPay Merchant UPI ID
+      UPI_ID: "9707050090m1@pnb", // <-- Replace with your exact Merchant UPI ID
       MERCHANT_NAME: "Digi Aves"
     };
 
-    // Fallback menu in case menu-data.js is still loading
-    const FALLBACK_MENU = [
-      { id: "sp1", category: "Ayurvedic Kadha & Chai", name: "Tulsi Ginger Jaggery Kadha", price: 60, desc: "Immunity-boosting herbal decoction sweetened with pure organic jaggery." },
-      { id: "sp2", category: "Wholesome Khichdi", name: "Dal Palak Millet Khichdi", price: 140, desc: "Nutritious foxtail millet and moong dal cooked with fresh spinach & desi ghee." },
-      { id: "sp3", category: "Healthy Chilla & Bowls", name: "Paneer Stuffed Moong Dal Chilla", price: 120, desc: "High-protein crispy moong chilla stuffed with spiced cottage cheese & herbs." },
-      { id: "sp4", category: "Healthy Chilla & Bowls", name: "Sprouted Bhel Wellness Bowl", price: 90, desc: "Steamed moong-moth sprouts tossed with pomegranate, lemon & roasted jeera." }
+    // Rich Swastha Pyala Menu with Photos & Ayurvedic Health Benefits
+    const RICH_DEFAULT_MENU = [
+      {
+        id: "kd-1",
+        category: "Ayurvedic Kadha",
+        name: "Tulsi Giloy Immunity Kadha",
+        price: 60,
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
+        desc: "Fresh garden Tulsi leaves, Giloy stem, black pepper, dry ginger (Saunth) & organic jaggery.",
+        benefits: "Boosts natural immunity, relieves seasonal cold/cough, and purifies blood."
+      },
+      {
+        id: "kd-2",
+        category: "Ayurvedic Kadha",
+        name: "Arjun Chhal Heart Care Kadha",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=700&q=80",
+        desc: "Traditional Terminalia Arjuna bark decoction simmered with cinnamon & cardamom.",
+        benefits: "Strengthens heart muscles, helps balance blood pressure & supports healthy cholesterol."
+      },
+      {
+        id: "kd-3",
+        category: "Ayurvedic Kadha",
+        name: "Saunf Ajwain Pachak Kadha",
+        price: 55,
+        image: "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=700&q=80",
+        desc: "Roasted fennel, carom seeds (Ajwain), cumin & mint brewed into a soothing digestive drink.",
+        benefits: "Instant relief from acidity, gas, bloating & improves gut metabolism."
+      },
+      {
+        id: "kd-4",
+        category: "Ayurvedic Kadha",
+        name: "Haldi Dalchini Anti-Inflammatory Kadha",
+        price: 65,
+        image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80",
+        desc: "Raw turmeric (Kacchi Haldi), Ceylon cinnamon, black pepper & pure jaggery.",
+        benefits: "Reduces joint pain & body inflammation, improves skin glow & aids faster recovery."
+      },
+      {
+        id: "kh-1",
+        category: "Wholesome Khichdi",
+        name: "Dal Palak Desi Ghee Khichdi",
+        price: 140,
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+        desc: "Yellow moong dal & unpolished rice slow-cooked with fresh spinach, garlic tempering & pure cow ghee.",
+        benefits: "Rich in iron & easy-to-digest plant protein; gentle on stomach and energizing."
+      },
+      {
+        id: "kh-2",
+        category: "Wholesome Khichdi",
+        name: "Multi-Millet Panchratna Khichdi",
+        price: 160,
+        image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80",
+        desc: "Foxtail, Kodo & Barnyard millets cooked with five lentils and seasonal farm vegetables.",
+        benefits: "Low glycemic index (diabetic-friendly), high dietary fiber & keeps you full longer."
+      },
+      {
+        id: "ch-1",
+        category: "Healthy Chilla & Sprouts",
+        name: "Paneer Stuffed Moong Dal Chilla",
+        price: 120,
+        image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80",
+        desc: "Crispy stone-ground green moong chilla filled with fresh cottage cheese, coriander & mild spices.",
+        benefits: "High protein for muscle strength, zero maida, supports healthy weight management."
+      },
+      {
+        id: "ch-2",
+        category: "Healthy Chilla & Sprouts",
+        name: "Steamed Sprouts & Pomegranate Bowl",
+        price: 90,
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80",
+        desc: "Protein-packed moong & moth sprouts tossed with fresh pomegranate, cucumber, lemon & rock salt.",
+        benefits: "Live enzymes, vitamins & antioxidants for stamina, hemoglobin & clean digestion."
+      },
+      {
+        id: "bv-1",
+        category: "Natural Beverages",
+        name: "Kulhad Gud Masala Chai (Sugar-Free)",
+        price: 45,
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80",
+        desc: "Assam tea brewed with crushed ginger, cardamom & chemical-free organic jaggery in earthen kulhad.",
+        benefits: "Zero refined white sugar; rich in minerals & warms the throat naturally."
+      },
+      {
+        id: "bv-2",
+        category: "Natural Beverages",
+        name: "Roasted Sattu Energizer Drink",
+        price: 75,
+        image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80",
+        desc: "Traditional roasted Bengal gram flour shaken with lemon, roasted cumin, mint & black salt.",
+        benefits: "Natural cooling superfood, instant sustained energy & prevents heat exhaustion."
+      }
     ];
 
-    let menuItems = (window.SP_ONLINE_MENU && Array.isArray(window.SP_ONLINE_MENU) && window.SP_ONLINE_MENU.length > 0)
-      ? window.SP_ONLINE_MENU
-      : FALLBACK_MENU;
+    const CATEGORY_META = {
+      "All": { emoji: "🍽️", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=200&q=80" },
+      "Ayurvedic Kadha": { emoji: "🌿", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" },
+      "Wholesome Khichdi": { emoji: "🍲", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=200&q=80" },
+      "Healthy Chilla & Sprouts": { emoji: "🥗", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=80" },
+      "Natural Beverages": { emoji: "🫖", img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=200&q=80" }
+    };
 
+    // Safely resolve external menu-data.js if present, merged with rich visuals & benefits
+    function loadMenuData() {
+      const external = window.SP_ONLINE_MENU || window.menuData || window.MENU_ITEMS || null;
+      if (Array.isArray(external) && external.length > 0) {
+        return external.map((item, idx) => {
+          const fallbackMatch = RICH_DEFAULT_MENU.find(r => r.name.toLowerCase() === (item.name || "").toLowerCase());
+          return {
+            id: item.id || `pos-${idx + 1}`,
+            category: item.category || "Cafe Specials",
+            name: item.name || "Wholesome Special",
+            price: Number(item.price) || 100,
+            available: item.available !== false,
+            image: item.image || (fallbackMatch && fallbackMatch.image) || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
+            desc: item.desc || item.description || (fallbackMatch && fallbackMatch.desc) || "Freshly prepared wholesome vegetarian recipe made with pure ingredients.",
+            benefits: item.benefits || (fallbackMatch && fallbackMatch.benefits) || "Rich in natural nutrients, freshly cooked without artificial preservatives."
+          };
+        });
+      }
+      return RICH_DEFAULT_MENU;
+    }
+
+    let menuItems = loadMenuData();
     let selectedCategory = "All";
     let cart = {};
 
@@ -588,6 +827,12 @@
       prefillSavedCustomer();
       renderCategories();
       renderMenu();
+
+      // Auto-open Become a Member modal if navigated from Home Page (?member=1)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("member") === "1") {
+        openMemberModal();
+      }
     }
 
     function prefillSavedCustomer() {
@@ -606,10 +851,16 @@
 
     function renderCategories() {
       const cats = ["All", ...new Set(menuItems.map(i => i.category || "Specials"))];
-      const container = document.getElementById("catTabs");
-      container.innerHTML = cats.map(c => `
-        <button type="button" class="cat-tab ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
-      `).join("");
+      const container = document.getElementById("catIconsStrip");
+      container.innerHTML = cats.map(c => {
+        const meta = CATEGORY_META[c] || { emoji: "🍲", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" };
+        return `
+          <div class="cat-icon-card ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">
+            <img class="cat-avatar" src="${meta.img}" alt="${c}" />
+            <div class="cat-icon-label">${c}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function selectCategory(cat) {
@@ -623,13 +874,16 @@
       const filtered = menuItems.filter(item => {
         if (item.available === false) return false;
         const matchCat = selectedCategory === "All" || (item.category || "Specials") === selectedCategory;
-        const matchText = !q || item.name.toLowerCase().includes(q) || (item.desc || "").toLowerCase().includes(q);
+        const matchText = !q ||
+          item.name.toLowerCase().includes(q) ||
+          (item.desc || "").toLowerCase().includes(q) ||
+          (item.benefits || "").toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
       const grid = document.getElementById("menuGrid");
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-muted);">No matching dishes found.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted); font-size:1rem;">No matching dishes found. Try clearing search or selecting "All".</p>`;
         return;
       }
 
@@ -637,21 +891,31 @@
         const qty = cart[item.id] || 0;
         return `
           <div class="menu-card">
-            <div>
-              <div class="item-cat">${item.category || "Special"}</div>
-              <div class="item-name">${item.name}</div>
-              <div class="item-desc">${item.desc || ""}</div>
+            <div class="card-img-wrap">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" />
+              <span class="veg-badge"><span class="veg-dot"></span> PURE VEG</span>
+              <span class="cat-pill">${item.category}</span>
             </div>
-            <div class="item-footer">
-              <span class="item-price">₹${item.price}</span>
-              ${qty === 0
-                ? `<button type="button" class="add-btn" onclick="updateQty('${item.id}', 1)">+ Add</button>`
-                : `<div class="qty-box">
-                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
-                    <span>${qty}</span>
-                    <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-                  </div>`
-              }
+            <div class="card-body">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-desc">${item.desc}</div>
+                <div class="benefits-box">
+                  <strong>🌿 Health Benefits (स्वास्थ्य लाभ):</strong>
+                  ${item.benefits}
+                </div>
+              </div>
+              <div class="item-footer">
+                <span class="item-price">₹${item.price}</span>
+                ${qty === 0
+                  ? `<button type="button" class="add-btn" onclick="updateQty('${item.id}', 1)">+ Add to Order</button>`
+                  : `<div class="qty-box">
+                      <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+                      <span>${qty}</span>
+                      <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
             </div>
           </div>
         `;
@@ -725,7 +989,6 @@
       document.getElementById("checkoutSummary").innerHTML = summaryHtml;
       document.getElementById("payAmountText").textContent = `₹${total}`;
 
-      // Build Dynamic UPI URI & QR Code with exact Order Amount
       const upiUri = `upi://pay?pa=${encodeURIComponent(CONFIG.UPI_ID)}&pn=${encodeURIComponent(CONFIG.MERCHANT_NAME)}&am=${total}&cu=INR&tn=${encodeURIComponent("Swastha Pyala Order")}`;
       document.getElementById("upiDeepLink").href = upiUri;
       document.getElementById("dynamicQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
@@ -749,7 +1012,6 @@
       const utr = document.getElementById("upiRefInput").value.trim();
       const notes = document.getElementById("orderNotes").value.trim();
 
-      // Save customer details locally for repeat convenience
       try {
         localStorage.setItem("sp_member_profile", JSON.stringify({ name, phone }));
       } catch (err) {}
@@ -760,7 +1022,13 @@
 ----------------------------------
 *Customer:* ${name}
 *Mobile:* ${phone}
-*Order Type:* ${type}${address ? `\n*Address:* ${address}` : ""}  *Order Items:* ${itemLines}  *Total Paid:* ₹${total} *UPI Ref / UTR:* ${utr}${notes ? `\n*Instructions:* ${notes}` : ""}
+*Order Type:* ${type}${address ? `\n*Address:* ${address}` : ""}
+
+*Order Items:*
+${itemLines}
+
+*Total Paid:* ₹${total}
+*UPI Ref / UTR:* ${utr}${notes ? `\n*Instructions:* ${notes}` : ""}
 ----------------------------------
 Please verify UPI payment & confirm preparation time.`;
 
@@ -768,7 +1036,6 @@ Please verify UPI payment & confirm preparation time.`;
       closeCheckoutModal();
     }
 
-    // Membership Lead Generation Functions
     function openMemberModal() {
       document.getElementById("memberModal").classList.add("open");
     }
@@ -785,3 +1052,26 @@ Please verify UPI payment & confirm preparation time.`;
       const pref = document.getElementById("memPref").value;
 
       try {
+        localStorage.setItem("sp_member_profile", JSON.stringify({ name, phone, area, dob, pref }));
+      } catch (err) {}
+
+      const msg =
+`*🌟 NEW MEMBER REGISTRATION (LEAD)*
+*Swastha Pyala Wellness Club*
+----------------------------------
+*Name:* ${name}
+*WhatsApp:* ${phone}
+*Locality:* ${area}
+*Birthday/Anniversary:* ${dob}
+*Favorite Choice:* ${pref}
+----------------------------------
+Please add me to VIP offers & festive discounts list!`;
+
+      window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      closeMemberModal();
+    }
+
+    init();
+  </script>
+</body>
+</html>
