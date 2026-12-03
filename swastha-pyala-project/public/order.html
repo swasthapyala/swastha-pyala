@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="/menu-data.js"></script>
   <style>
     :root {
       --teal: #007B82;
@@ -16,6 +15,7 @@
       --beige: #EDE1C7;
       --cream: #FAF6EE;
       --saffron: #E07A2B;
+      --danger: #C93B3B;
       --text-dark: #1A241E;
       --text-muted: #526158;
       --card-bg: #FFFFFF;
@@ -27,7 +27,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--cream);
       color: var(--text-dark);
-      padding-bottom: 110px;
+      padding-bottom: 120px;
     }
 
     /* Sticky Top Navigation */
@@ -41,7 +41,7 @@
       box-shadow: 0 3px 12px rgba(0,0,0,0.15);
     }
     .top-bar-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -108,7 +108,7 @@
 
     /* Container */
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 18px 16px;
     }
@@ -118,23 +118,23 @@
       background: linear-gradient(135deg, var(--beige) 0%, #F9F2E3 100%);
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      padding: 15px 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04);
     }
     .promo-banner h2 {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--deep-green);
       margin-bottom: 3px;
     }
     .promo-banner p {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-dark);
       line-height: 1.45;
     }
@@ -162,23 +162,24 @@
       font-size: 1.1rem;
     }
 
-    /* Zomato-Style Visual Category Icons Strip */
+    /* Visual Category Icons Strip */
     .section-heading {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--deep-green);
       margin-bottom: 12px;
     }
     .cat-icons-strip {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       overflow-x: auto;
       padding: 4px 2px 14px;
       margin-bottom: 18px;
       scrollbar-width: thin;
     }
     .cat-icon-card {
-      min-width: 108px;
+      min-width: 118px;
+      max-width: 130px;
       background: #fff;
       border: 2px solid var(--border);
       border-radius: 14px;
@@ -195,29 +196,25 @@
       box-shadow: 0 4px 12px rgba(0,112,70,0.15);
     }
     .cat-avatar {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       margin: 0 auto 7px;
       object-fit: cover;
       border: 2px solid var(--teal);
       background: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
     }
     .cat-icon-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-dark);
       line-height: 1.25;
     }
 
-    /* Zomato-Style Rich Menu Cards Grid */
+    /* Rich Menu Cards Grid */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 18px;
     }
     .menu-card {
@@ -238,7 +235,7 @@
     .card-img-wrap {
       position: relative;
       width: 100%;
-      height: 185px;
+      height: 175px;
       background: var(--beige);
       overflow: hidden;
     }
@@ -254,9 +251,9 @@
       left: 10px;
       background: rgba(255,255,255,0.95);
       color: var(--deep-green);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
@@ -264,11 +261,22 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .veg-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #0F8A3C;
       display: inline-block;
+    }
+    .portion-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(26,36,30,0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
     }
     .cat-pill {
       position: absolute;
@@ -276,14 +284,14 @@
       right: 10px;
       background: var(--teal);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
     .card-body {
-      padding: 15px 16px 16px;
+      padding: 14px 16px 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -291,14 +299,14 @@
     }
     .item-name {
       font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--text-dark);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .item-desc {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.42;
       margin-bottom: 10px;
     }
 
@@ -308,16 +316,16 @@
       border-left: 3.5px solid var(--deep-green);
       border-radius: 8px;
       padding: 8px 11px;
-      margin-bottom: 14px;
-      font-size: 0.81rem;
+      margin-bottom: 13px;
+      font-size: 0.8rem;
       color: #164A32;
-      line-height: 1.4;
+      line-height: 1.38;
     }
     .benefits-box strong {
       color: var(--deep-green);
       display: block;
       margin-bottom: 2px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
@@ -326,11 +334,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 11px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
     }
     .item-price {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 700;
       color: var(--deep-green);
     }
@@ -338,10 +346,10 @@
       background: var(--deep-green);
       color: #fff;
       border: none;
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0,112,70,0.25);
     }
@@ -350,9 +358,9 @@
     .qty-box {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       background: var(--beige);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 10px;
       font-weight: 700;
       border: 1px solid var(--border);
@@ -361,40 +369,62 @@
       background: var(--deep-green);
       color: #fff;
       border: none;
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 7px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       cursor: pointer;
     }
 
-    /* Floating Bottom Cart Bar */
+    /* Floating Bottom Cart Bar with Cancel Button */
     .floating-cart {
       position: fixed;
       bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 760px;
+      width: calc(100% - 28px);
+      max-width: 820px;
       background: var(--deep-green);
       color: #fff;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border-radius: 16px;
       display: none;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       box-shadow: 0 10px 28px rgba(0,0,0,0.28);
       z-index: 60;
     }
     .floating-cart.visible { display: flex; }
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cancel-cart-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cancel-cart-btn:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
     .checkout-trigger {
       background: var(--saffron);
       color: #fff;
       border: none;
-      padding: 11px 20px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
 
@@ -515,6 +545,20 @@
     }
     .submit-wa-btn:hover { background: #178242; }
 
+    .modal-cancel-btn {
+      width: 100%;
+      background: #F4EFE6;
+      color: var(--danger);
+      border: 1.5px solid #E4C7C7;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .modal-cancel-btn:hover { background: #FDECEC; }
+
     .order-summary-list {
       background: #F9F6F0;
       border-radius: 8px;
@@ -549,7 +593,7 @@
         <img src="/icon.png" alt="Swastha Pyala" onerror="this.style.display='none'" />
         <div>
           <h1>Swastha Pyala Cafe &amp; Restaurant</h1>
-          <span class="brand-sub">Wholesome Food • Ayurvedic Kadhas • Zero-Sugar Treats</span>
+          <span class="brand-sub">5-Star Master Wellness Menu • Pure Desi Ghee • Fresh Cold-Pressed Juices</span>
         </div>
       </div>
       <button type="button" class="member-cta-btn" onclick="openMemberModal()">🌟 Become a Member</button>
@@ -561,7 +605,7 @@
     <div class="promo-banner">
       <div>
         <h2>Eat Pure, Stay Healthy — Direct Cafe Kitchen Order</h2>
-        <p>Every dish is freshly cooked with desi ghee, millets &amp; organic jaggery after UPI payment confirmation.</p>
+        <p>Every dish is freshly prepared to order with pure cow ghee, millets &amp; organic jaggery after UPI payment confirmation.</p>
       </div>
       <button type="button" class="member-cta-btn" onclick="openMemberModal()">🌟 Join Wellness Club (Free) →</button>
     </div>
@@ -569,24 +613,27 @@
     <!-- Search Bar -->
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search by dish or health benefit (e.g., immunity, digestion, diabetes, khichdi, kadha)..." oninput="renderMenu()" />
+      <input type="text" id="searchInput" class="search-input" placeholder="Search dish or health benefit (e.g., khichdi, kadha, juice, paratha, roti, immunity, digestion)..." oninput="renderMenu()" />
     </div>
 
-    <!-- Zomato-Style Visual Category Icons -->
-    <h2 class="section-heading">Explore Wholesome Categories</h2>
+    <!-- Visual Category Icons -->
+    <h2 class="section-heading">Explore Master Menu Categories (52 Dishes)</h2>
     <div class="cat-icons-strip" id="catIconsStrip"></div>
 
     <!-- Menu Items Grid -->
     <div class="menu-grid" id="menuGrid"></div>
   </main>
 
-  <!-- Floating Bottom Cart Bar -->
+  <!-- Floating Bottom Cart Bar with Cancel & Pay Buttons -->
   <div class="floating-cart" id="floatingCart">
     <div>
       <div style="font-size: 0.82rem; opacity: 0.92;" id="cartCountLabel">0 Items Selected</div>
       <div style="font-size: 1.2rem; font-weight: 700;" id="cartTotalLabel">₹0</div>
     </div>
-    <button type="button" class="checkout-trigger" onclick="openCheckoutModal()">Pay &amp; Place Order →</button>
+    <div class="cart-actions">
+      <button type="button" class="cancel-cart-btn" onclick="clearCart()">✕ Cancel</button>
+      <button type="button" class="checkout-trigger" onclick="openCheckoutModal()">Pay &amp; Place Order →</button>
+    </div>
   </div>
 
   <!-- CHECKOUT + MANDATORY UPI PAYMENT MODAL -->
@@ -643,6 +690,7 @@
         </div>
 
         <button type="submit" class="submit-wa-btn">✅ Send Paid Order on WhatsApp</button>
+        <button type="button" class="modal-cancel-btn" onclick="cancelEntireOrder()">✕ Cancel Order &amp; Clear Cart</button>
       </form>
     </div>
   </div>
@@ -677,13 +725,14 @@
         <div class="form-group">
           <label>Favorite Healthy Choice</label>
           <select id="memPref">
-            <option value="Millet Meals & Khichdi">Millet Meals &amp; Khichdi</option>
-            <option value="Ayurvedic Kadha & Herbal Tea">Ayurvedic Kadha &amp; Herbal Tea</option>
-            <option value="Sprouts, Chilla & Breakfast">Sprouts, Chilla &amp; Breakfast</option>
-            <option value="Sugar-Free / Jaggery Sweets & Shakes">Sugar-Free / Jaggery Sweets &amp; Shakes</option>
+            <option value="Nutritious Bowls & Khichdi">Nutritious Bowls &amp; Khichdi</option>
+            <option value="Aarogya Kadha & Pure Chai">Aarogya Kadha &amp; Pure Chai</option>
+            <option value="Fresh Fruit Juices & Healthy Beverages">Fresh Fruit Juices &amp; Healthy Beverages</option>
+            <option value="Chilla, Parathas & Millet Meals">Chilla, Parathas &amp; Millet Meals</option>
           </select>
         </div>
         <button type="submit" class="submit-wa-btn" style="background: var(--saffron);">🎁 Register Free &amp; Activate Offers</button>
+        <button type="button" class="modal-cancel-btn" onclick="closeMemberModal()">Cancel</button>
       </form>
     </div>
   </div>
@@ -691,134 +740,609 @@
   <script>
     const CONFIG = {
       WHATSAPP_NUMBER: "918823882888",
-      UPI_ID: "9707050090m1@pnb", // <-- Replace with your exact Merchant UPI ID
+      UPI_ID: "9707050090m1@pnb", // <-- Replace with your exact Merchant UPI ID if different
       MERCHANT_NAME: "Digi Aves"
     };
 
-    // Rich Swastha Pyala Menu with Photos & Ayurvedic Health Benefits
-    const RICH_DEFAULT_MENU = [
+    // Exact Swastha Pyala 5-Star Master Menu from POS with Portion Sizes, Prices & Health Benefits
+    const MASTER_MENU = [
+      // 1. Fresh Apple & Sugarcane Juices
       {
-        id: "kd-1",
-        category: "Ayurvedic Kadha",
-        name: "Tulsi Giloy Immunity Kadha",
+        id: "as-1",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Apple Juice",
+        price: 90,
+        image: "https://images.unsplash.com/photo-1576673442511-7e39b6545c87?auto=format&fit=crop&w=700&q=80",
+        desc: "100% pure cold-pressed Kashmiri apples with zero added sugar or preservatives.",
+        benefits: "Rich in soluble fiber (pectin) & polyphenols; supports heart health and natural stamina."
+      },
+      {
+        id: "as-2",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Sugarcane Juice [1/3 Ganna]",
+        price: 30,
+        image: "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=700&q=80",
+        desc: "Hygienically crushed fresh sugarcane juice with a hint of ginger, lemon & rock salt.",
+        benefits: "Instant natural electrolyte energy, cools liver heat & supports kidney function."
+      },
+      {
+        id: "fj-1",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Mosambi Juice",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=80",
+        desc: "Freshly squeezed sweet lime (Mosambi) juice with black salt and zero ice dilution.",
+        benefits: "High in Vitamin C; boosts immunity, aids digestion & hydrates skin."
+      },
+      {
+        id: "fj-2",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Papaya Wellness Juice",
+        price: 70,
+        image: "https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=700&q=80",
+        desc: "Ripe farm papaya blended smooth with a dash of lemon and roasted cumin.",
+        benefits: "Contains natural papain enzyme for clean gut digestion, acidity relief & glowing skin."
+      },
+      {
+        id: "fj-3",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Muskmelon Cooler Juice",
+        price: 80,
+        image: "https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=700&q=80",
+        desc: "Chilled sweet muskmelon (Kharbuja) pure nectar with natural aroma.",
+        benefits: "90% hydrating water content, rich in potassium & cools body heat."
+      },
+      {
+        id: "fj-4",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Fresh Watermelon Juice",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=700&q=80",
+        desc: "Cold-pressed red watermelon juice with fresh mint leaves & Himalayan pink salt.",
+        benefits: "Rich in lycopene & citrulline; relieves muscle fatigue and keeps body hydrated."
+      },
+      {
+        id: "fj-5",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Pure Pineapple Juice",
+        price: 105,
+        image: "https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=700&q=80",
+        desc: "Tangy-sweet fresh pineapple cold-pressed without artificial syrup.",
+        benefits: "Packed with bromelain enzyme to reduce inflammation & improve protein digestion."
+      },
+      {
+        id: "fj-6",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "Mixed Fruit Power Juice",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80",
+        desc: "Nutrient-dense blend of apple, pomegranate, mosambi & pineapple.",
+        benefits: "All-in-one multivitamin & antioxidant boost for daily energy and recovery."
+      },
+      {
+        id: "fj-7",
+        category: "Fresh Juices",
+        portion: "250 ml",
+        name: "100% Pure Pomegranate Juice",
+        price: 150,
+        image: "https://images.unsplash.com/photo-1541344999736-83eca272f6fc?auto=format&fit=crop&w=700&q=80",
+        desc: "Pure ruby-red Anar pearls pressed fresh—zero water, zero sugar added.",
+        benefits: "Increases natural hemoglobin, improves blood circulation & protects heart health."
+      },
+
+      // 2. Aarogya Kadha
+      {
+        id: "ak-1",
+        category: "Aarogya Kadha",
+        portion: "150 ml",
+        name: "Swastha Raksha Kadha",
         price: 60,
         image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
-        desc: "Fresh garden Tulsi leaves, Giloy stem, black pepper, dry ginger (Saunth) & organic jaggery.",
-        benefits: "Boosts natural immunity, relieves seasonal cold/cough, and purifies blood."
+        desc: "Signature Ayurvedic decoction of Tulsi, Giloy, Mulethi, black pepper & organic jaggery.",
+        benefits: "Builds strong daily immunity against viral infections and throat congestion."
       },
       {
-        id: "kd-2",
-        category: "Ayurvedic Kadha",
-        name: "Arjun Chhal Heart Care Kadha",
-        price: 70,
-        image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=700&q=80",
-        desc: "Traditional Terminalia Arjuna bark decoction simmered with cinnamon & cardamom.",
-        benefits: "Strengthens heart muscles, helps balance blood pressure & supports healthy cholesterol."
-      },
-      {
-        id: "kd-3",
-        category: "Ayurvedic Kadha",
-        name: "Saunf Ajwain Pachak Kadha",
-        price: 55,
+        id: "ak-2",
+        category: "Aarogya Kadha",
+        portion: "150 ml",
+        name: "Digestive Herbal Tea",
+        price: 50,
         image: "https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=700&q=80",
-        desc: "Roasted fennel, carom seeds (Ajwain), cumin & mint brewed into a soothing digestive drink.",
-        benefits: "Instant relief from acidity, gas, bloating & improves gut metabolism."
+        desc: "Soothing infusion of roasted fennel (Saunf), Ajwain, cumin, mint & dry ginger.",
+        benefits: "Relieves gas, bloating & acidity instantly while strengthening digestive fire."
       },
       {
-        id: "kd-4",
-        category: "Ayurvedic Kadha",
-        name: "Haldi Dalchini Anti-Inflammatory Kadha",
-        price: 65,
+        id: "ak-3",
+        category: "Aarogya Kadha",
+        portion: "150 ml",
+        name: "Immunity Booster Kadha",
+        price: 60,
+        image: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=700&q=80",
+        desc: "Potent blend of Ashwagandha, Tulsi, cinnamon, clove & raw honey/jaggery.",
+        benefits: "Enhances respiratory strength, reduces stress & supports white blood cell defense."
+      },
+      {
+        id: "ak-4",
+        category: "Aarogya Kadha",
+        portion: "150 ml",
+        name: "Fever & Fatigue Reliever Kadha",
+        price: 80,
         image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80",
-        desc: "Raw turmeric (Kacchi Haldi), Ceylon cinnamon, black pepper & pure jaggery.",
-        benefits: "Reduces joint pain & body inflammation, improves skin glow & aids faster recovery."
+        desc: "Concentrated Giloy, Chirayata, dry ginger & black pepper herbal decoction.",
+        benefits: "Helps clear body ache, post-viral weakness & restores natural vitality."
+      },
+
+      // 3. Seasonal Ayurvedic Chai & Pure Chai/Coffee
+      {
+        id: "sc-1",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Winter Immunity Masala Chai",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80",
+        desc: "Warming spice chai brewed with fresh ginger, cinnamon, clove, black pepper & jaggery.",
+        benefits: "Keeps body warm, clears sinus & energizes without white sugar crash."
       },
       {
-        id: "kh-1",
-        category: "Wholesome Khichdi",
-        name: "Dal Palak Desi Ghee Khichdi",
-        price: 140,
+        id: "sc-2",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Royal Kesar Winter Masala Chai",
+        price: 60,
+        image: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=700&q=80",
+        desc: "Pure Kashmiri saffron strands infused with crushed cardamom, almonds & organic jaggery.",
+        benefits: "Mood-lifting, rich in antioxidants & improves blood circulation."
+      },
+      {
+        id: "sc-3",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Summer Cooling Herbal Masala Chai",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80",
+        desc: "Lightly brewed tea with cooling fennel, green cardamom & rose petals.",
+        benefits: "Prevents acidity and body heat while giving gentle refreshment."
+      },
+      {
+        id: "pc-1",
+        category: "Chai & Healthy Beverages",
+        portion: "75 ml / 150 ml",
+        name: "Regular Fresh Ginger Chai (Full)",
+        price: 25,
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80",
+        desc: "Classic homestyle Adrak Chai brewed fresh with crushed ginger root. (Half 75ml @ ₹15)",
+        benefits: "Soothes throat, aids digestion & relieves mental tiredness."
+      },
+      {
+        id: "pc-2",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Desi Jaggery Masala Chai (Full)",
+        price: 35,
+        image: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=700&q=80",
+        desc: "100% refined-sugar-free Gud Masala Chai made with chemical-free jaggery. (Half @ ₹20)",
+        benefits: "Rich in natural iron & minerals; diabetic-conscious guilt-free chai."
+      },
+      {
+        id: "pc-3",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Desi Cardamom Claypot Kulhad Chai",
+        price: 35,
+        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80",
+        desc: "Aromatic green Elaichi tea served hot in an authentic baked clay kulhad.",
+        benefits: "Alkaline earthen aroma neutralizes acidity & freshens breath."
+      },
+      {
+        id: "pc-4",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Jaggery Lemon Tea",
+        price: 30,
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80",
+        desc: "Milk-free zesty lemon tea sweetened with organic jaggery & black salt.",
+        benefits: "Detoxifies liver, boosts metabolism & aids weight management."
+      },
+      {
+        id: "pc-5",
+        category: "Chai & Healthy Beverages",
+        portion: "150 ml",
+        name: "Sattvic Tulsi & Honey Green Tea",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=700&q=80",
+        desc: "Whole-leaf green tea steeped with fresh Tulsi leaves & raw forest honey.",
+        benefits: "High EGCG antioxidants; burns fat, calms stress & improves focus."
+      },
+      {
+        id: "hb-1",
+        category: "Chai & Healthy Beverages",
+        portion: "250 ml",
+        name: "Honey Mint Lemonade",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80",
+        desc: "Fresh lemon juice, crushed garden mint, roasted jeera & pure honey.",
+        benefits: "Zero white sugar; instant electrolyte hydration & vitamin C boost."
+      },
+      {
+        id: "hb-2",
+        category: "Chai & Healthy Beverages",
+        portion: "250 ml",
+        name: "Sattu Energy Cool Drink",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80",
+        desc: "Traditional roasted chana sattu shaken with lemon, mint, cumin & rock salt.",
+        benefits: "Desi protein superfood; prevents heatstroke & gives sustained energy."
+      },
+      {
+        id: "hb-3",
+        category: "Chai & Healthy Beverages",
+        portion: "250 ml",
+        name: "Refreshing Sabja Seeds Lemonade",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=700&q=80",
+        desc: "Soaked sweet basil seeds (Sabja) in tangy honey-lemon cooler.",
+        benefits: "Natural body coolant, rich in omega-3 & keeps stomach full."
+      },
+      {
+        id: "hb-4",
+        category: "Chai & Healthy Beverages",
+        portion: "200 ml",
+        name: "Almond Milk / Golden Turmeric Latte",
+        price: 80,
+        image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80",
+        desc: "Warm almond milk simmered with raw turmeric, black pepper, cardamom & jaggery.",
+        benefits: "Powerful anti-inflammatory Haldi Doodh; strengthens joints & promotes deep sleep."
+      },
+
+      // 4. Nutritious Bowls & Khichdi
+      {
+        id: "nb-1",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "300 gm",
+        name: "Sukoon Ki Khichdi Classic Moong Dal",
+        price: 115,
         image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
-        desc: "Yellow moong dal & unpolished rice slow-cooked with fresh spinach, garlic tempering & pure cow ghee.",
-        benefits: "Rich in iron & easy-to-digest plant protein; gentle on stomach and energizing."
+        desc: "Comforting yellow moong dal & rice slow-cooked with turmeric, cumin & pure cow ghee.",
+        benefits: "Lightest on stomach, detoxifies gut & provides balanced amino acids."
       },
       {
-        id: "kh-2",
-        category: "Wholesome Khichdi",
-        name: "Multi-Millet Panchratna Khichdi",
+        id: "nb-2",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "300 gm",
+        name: "Premium Dry Fruit & Veggie Khichdi",
         price: 160,
         image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80",
-        desc: "Foxtail, Kodo & Barnyard millets cooked with five lentils and seasonal farm vegetables.",
-        benefits: "Low glycemic index (diabetic-friendly), high dietary fiber & keeps you full longer."
+        desc: "Royal wholesome khichdi loaded with farm veggies, cashews, almonds, raisins & desi ghee.",
+        benefits: "Complete energy & micronutrient meal rich in healthy fats, fiber & protein."
       },
       {
-        id: "ch-1",
-        category: "Healthy Chilla & Sprouts",
-        name: "Paneer Stuffed Moong Dal Chilla",
-        price: 120,
-        image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80",
-        desc: "Crispy stone-ground green moong chilla filled with fresh cottage cheese, coriander & mild spices.",
-        benefits: "High protein for muscle strength, zero maida, supports healthy weight management."
+        id: "nb-3",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "300 gm",
+        name: "Millet Dalia / Bajra-Jowar Khichdi",
+        price: 130,
+        image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80",
+        desc: "Coarse pearl millet (Bajra), sorghum (Jowar) & moong dal cooked with pure ghee.",
+        benefits: "Low glycemic index (ideal for diabetics), high fiber & strengthens bones."
       },
       {
-        id: "ch-2",
-        category: "Healthy Chilla & Sprouts",
-        name: "Steamed Sprouts & Pomegranate Bowl",
-        price: 90,
+        id: "nb-4",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "300 gm",
+        name: "Palak Lasooni Moong Dal Khichdi",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
+        desc: "Fresh green spinach puree & roasted garlic tempered in desi ghee over moong dal khichdi.",
+        benefits: "High in natural iron, folate & heart-protective garlic allicin."
+      },
+      {
+        id: "nb-5",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "250 gm",
+        name: "Sabudana Falahari Khichdi",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+        desc: "Non-sticky tapioca pearls tossed with roasted peanuts, curry leaves, lemon & Sendha Namak.",
+        benefits: "100% gluten-free Satvik fasting meal; instant carbohydrates & clean energy."
+      },
+      {
+        id: "nb-6",
+        category: "Nutritious Bowls & Khichdi",
+        portion: "250 gm",
+        name: "Steamed Veggie & Sprout Salad Bowl",
+        price: 110,
         image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80",
-        desc: "Protein-packed moong & moth sprouts tossed with fresh pomegranate, cucumber, lemon & rock salt.",
-        benefits: "Live enzymes, vitamins & antioxidants for stamina, hemoglobin & clean digestion."
+        desc: "Steamed moong-chana sprouts, broccoli, carrots, pomegranate & lemon-rock salt dressing.",
+        benefits: "Live enzymes, high plant protein & antioxidants for weight loss and stamina."
+      },
+
+      // 5. Chilla & Stuffed Parathas
+      {
+        id: "cp-1",
+        category: "Chilla & Parathas",
+        portion: "120 gm - 1 Pc",
+        name: "Crispy Rice & Peanut Chilla",
+        price: 85,
+        image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80",
+        desc: "Golden crispy savory pancake made from rice batter, crushed roasted peanuts & herbs.",
+        benefits: "Gluten-free, light on stomach & rich in healthy plant fats."
       },
       {
-        id: "bv-1",
-        category: "Natural Beverages",
-        name: "Kulhad Gud Masala Chai (Sugar-Free)",
-        price: 45,
-        image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=700&q=80",
-        desc: "Assam tea brewed with crushed ginger, cardamom & chemical-free organic jaggery in earthen kulhad.",
-        benefits: "Zero refined white sugar; rich in minerals & warms the throat naturally."
+        id: "cp-2",
+        category: "Chilla & Parathas",
+        portion: "130 gm - 1 Pc",
+        name: "Multigrain Sattvic Power Chilla",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80",
+        desc: "Nutritious blend of moong dal, jowar, ragi & besan roasted in pure cow ghee.",
+        benefits: "Sustained energy release, high protein & zero maida."
       },
       {
-        id: "bv-2",
-        category: "Natural Beverages",
-        name: "Roasted Sattu Energizer Drink",
+        id: "cp-3",
+        category: "Chilla & Parathas",
+        portion: "120 gm - 1 Pc",
+        name: "Oats & Veggie Crunch Chilla",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80",
+        desc: "Rolled oats & besan chilla packed with finely grated vegetables and green coriander.",
+        benefits: "Rich in heart-healthy soluble fiber; helps manage cholesterol & weight."
+      },
+      {
+        id: "cp-4",
+        category: "Chilla & Parathas",
+        portion: "140 gm - 1 Pc",
+        name: "Desi Ghee Stuffed Aalu Paratha (Half)",
+        price: 65,
+        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80",
+        desc: "Whole wheat paratha stuffed with spiced mashed potatoes, roasted in pure cow ghee.",
+        benefits: "Wholesome homestyle breakfast cooked without refined vegetable oils."
+      },
+      {
+        id: "cp-5",
+        category: "Chilla & Parathas",
+        portion: "280 gm - 2 Pcs",
+        name: "Desi Ghee Stuffed Aalu Paratha (Full)",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80",
+        desc: "2 hearty whole-wheat stuffed Aalu Parathas roasted generously in pure desi ghee.",
+        benefits: "Filling, wholesome energy meal prepared with pure kitchen ingredients."
+      },
+      {
+        id: "cp-6",
+        category: "Chilla & Parathas",
+        portion: "150 gm - 1 Pc",
+        name: "Paneer Stuffed Desi Ghee Paratha",
+        price: 90,
+        image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=700&q=80",
+        desc: "Soft whole-wheat paratha stuffed with fresh grated cottage cheese, ginger & coriander.",
+        benefits: "High calcium & protein meal for muscle repair and growing kids."
+      },
+
+      // 6. Meals, Kitchen Dishes & Breads
+      {
+        id: "md-1",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 ml",
+        name: "Tuvar Dal Tadka",
+        price: 140,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80",
+        desc: "Yellow pigeon peas tempered with cumin, garlic, tomatoes & pure cow ghee.",
+        benefits: "Daily essential plant protein & dietary fiber cooked homestyle."
+      },
+      {
+        id: "md-2",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 ml",
+        name: "Daal Makhani Special",
+        price: 185,
+        image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80",
+        desc: "Slow-simmered whole black urad lentils finished with fresh cream and pure butter.",
+        benefits: "Rich in iron, magnesium & slow-digesting protein."
+      },
+      {
+        id: "md-3",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 ml",
+        name: "Milk Sev Tomato Bowl",
+        price: 145,
+        image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+        desc: "Authentic Malwa-style rich milk-tomato gravy topped with crispy Ratlami sev.",
+        benefits: "Comforting regional delicacy prepared fresh with pure dairy & spices."
+      },
+      {
+        id: "md-4",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 ml",
+        name: "Simple Sev Tomato Bowl",
+        price: 100,
+        image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+        desc: "Tangy homestyle tomato curry garnished with fresh coriander & crisp besan sev.",
+        benefits: "Rich in tomato lycopene antioxidants; light and flavorful."
+      },
+      {
+        id: "md-5",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 gm",
+        name: "Aalu Tamatar Sabji",
+        price: 100,
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80",
+        desc: "Traditional homestyle potato & fresh tomato curry with mild aromatic spices.",
+        benefits: "Clean, sattvic everyday meal easy on digestion."
+      },
+      {
+        id: "md-6",
+        category: "Meals & Kitchen Dishes",
+        portion: "300 ml",
+        name: "Paneer Butter Masala",
+        price: 195,
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+        desc: "Soft fresh paneer cubes simmered in velvety tomato-cashew gravy & pure butter.",
+        benefits: "High protein & calcium rich dish made with fresh dairy paneer."
+      },
+      {
+        id: "md-7",
+        category: "Meals & Kitchen Dishes",
+        portion: "45 gm - 1 Pc",
+        name: "Roti Tawa Desi Ghee / Butter",
+        price: 20,
+        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80",
+        desc: "Soft whole-wheat phulka brushed with pure cow desi ghee. (Plain Tawa Roti @ ₹15)",
+        benefits: "100% whole wheat chakki atta with healthy A2 ghee fats."
+      },
+      {
+        id: "md-8",
+        category: "Meals & Kitchen Dishes",
+        portion: "60 gm - 1 Pc",
+        name: "Tandoori Roti Butter",
+        price: 25,
+        image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80",
+        desc: "Crisp clay-oven whole wheat roti topped with pure butter.",
+        benefits: "Baked fresh without maida for wholesome dining."
+      },
+      {
+        id: "md-9",
+        category: "Meals & Kitchen Dishes",
+        portion: "85 gm - 1 Pc",
+        name: "Batti Wheat Desi Ghee",
+        price: 40,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80",
+        desc: "Traditional roasted whole-wheat Batti dipped in pure cow desi ghee.",
+        benefits: "Slow-roasted fiber-rich Malwa staple for lasting strength."
+      },
+      {
+        id: "md-10",
+        category: "Meals & Kitchen Dishes",
+        portion: "85 gm - 1 Pc",
+        name: "Batti Corn / Makka Desi Ghee",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80",
+        desc: "Rustic yellow maize (Makka) Batti roasted crisp and soaked in pure desi ghee.",
+        benefits: "Gluten-free winter supergrain rich in carotenoids & warming energy."
+      },
+      {
+        id: "md-11",
+        category: "Meals & Kitchen Dishes",
+        portion: "250 gm",
+        name: "Rice Jeera Basmati (or Plain ₹70)",
+        price: 100,
+        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
+        desc: "Fragrant long-grain Basmati rice tempered with cumin seeds & pure ghee.",
+        benefits: "Light, aromatic & gluten-free accompaniment to dal and curries."
+      },
+      {
+        id: "md-12",
+        category: "Meals & Kitchen Dishes",
+        portion: "220 gm",
+        name: "Indori Steamed Poha",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=700&q=80",
+        desc: "Steam-cooked flattened rice with fennel, curry leaves, peanuts, pomegranate & Indori sev.",
+        benefits: "Steam-cooked (not fried), rich in iron & probiotic easy-digest carbs."
+      },
+      {
+        id: "md-13",
+        category: "Meals & Kitchen Dishes",
+        portion: "220 gm",
+        name: "Masala Oats Healthy Bowl",
+        price: 50,
+        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80",
+        desc: "Whole rolled oats cooked with diced carrots, green peas & mild Indian spices.",
+        benefits: "High beta-glucan soluble fiber; lowers bad cholesterol & controls appetite."
+      },
+
+      // 7. Roasted Healthy Snacks
+      {
+        id: "rs-1",
+        category: "Roasted Healthy Snacks",
+        portion: "250 gm",
+        name: "Veggie Loaded Masala Maggi",
         price: 75,
-        image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=700&q=80",
-        desc: "Traditional roasted Bengal gram flour shaken with lemon, roasted cumin, mint & black salt.",
-        benefits: "Natural cooling superfood, instant sustained energy & prevents heat exhaustion."
+        image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=700&q=80",
+        desc: "Hot masala noodles tossed with fresh garden peas, carrots, capsicum & tomatoes.",
+        benefits: "Enriched with crunchy fresh vegetables for a comforting cafe snack."
+      },
+      {
+        id: "rs-2",
+        category: "Roasted Healthy Snacks",
+        portion: "220 gm - 12 Pcs",
+        name: "Besan Pakoda Aalu & Pyaaj",
+        price: 95,
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+        desc: "Crispy chickpea flour fritters with sliced potatoes, onions & fresh mint chutney.",
+        benefits: "Made fresh in clean oil with pure besan & digestive ajwain seeds."
+      },
+      {
+        id: "rs-3",
+        category: "Roasted Healthy Snacks",
+        portion: "220 gm - 12 Pcs",
+        name: "Moong Daal Mangode",
+        price: 150,
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80",
+        desc: "Crunchy stone-ground green moong dal fritters spiced with ginger, coriander & fennel.",
+        benefits: "High-protein lentil snack served hot with green coriander chutney."
+      },
+      {
+        id: "rs-4",
+        category: "Roasted Healthy Snacks",
+        portion: "180 gm",
+        name: "Roasted Peanut & Black Chana Chaat",
+        price: 75,
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80",
+        desc: "Oil-free roasted peanuts & kala chana tossed with cucumber, tomato, lemon & chaat masala.",
+        benefits: "Zero-oil high-protein & high-fiber crunch for clean evening snacking."
+      },
+      {
+        id: "rs-5",
+        category: "Roasted Healthy Snacks",
+        portion: "50 gm",
+        name: "Pure Cow Ghee Roasted Makhana",
+        price: 115,
+        image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=80",
+        desc: "Crunchy fox nuts slow-roasted in pure A2 cow ghee with Himalayan pink salt & pepper.",
+        benefits: "Rich in calcium & antioxidants; low-calorie superfood for bones & heart."
+      },
+      {
+        id: "rs-6",
+        category: "Roasted Healthy Snacks",
+        portion: "50 gm",
+        name: "Ghee Roasted California Almonds",
+        price: 160,
+        image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=700&q=80",
+        desc: "Premium whole California almonds lightly roasted in pure desi ghee & rock salt.",
+        benefits: "Loaded with Vitamin E, omega fats & protein for brain sharpness & stamina."
+      },
+      {
+        id: "rs-7",
+        category: "Roasted Healthy Snacks",
+        portion: "50 gm",
+        name: "Salted Roasted California Pista",
+        price: 235,
+        image: "https://images.unsplash.com/photo-1525351326368-efbb5cb6813d?auto=format&fit=crop&w=700&q=80",
+        desc: "Crisp premium Iranian/California pistachios lightly sea-salted and roasted.",
+        benefits: "Rich in lutein, potassium & plant protein; supports eye and heart health."
       }
     ];
 
     const CATEGORY_META = {
-      "All": { emoji: "🍽️", img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=200&q=80" },
-      "Ayurvedic Kadha": { emoji: "🌿", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" },
-      "Wholesome Khichdi": { emoji: "🍲", img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=200&q=80" },
-      "Healthy Chilla & Sprouts": { emoji: "🥗", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=80" },
-      "Natural Beverages": { emoji: "🫖", img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=200&q=80" }
+      "All": { img: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=200&q=80" },
+      "Fresh Juices": { img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=200&q=80" },
+      "Aarogya Kadha": { img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" },
+      "Chai & Healthy Beverages": { img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=200&q=80" },
+      "Nutritious Bowls & Khichdi": { img: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=200&q=80" },
+      "Chilla & Parathas": { img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=200&q=80" },
+      "Meals & Kitchen Dishes": { img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=200&q=80" },
+      "Roasted Healthy Snacks": { img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=200&q=80" }
     };
 
-    // Safely resolve external menu-data.js if present, merged with rich visuals & benefits
-    function loadMenuData() {
-      const external = window.SP_ONLINE_MENU || window.menuData || window.MENU_ITEMS || null;
-      if (Array.isArray(external) && external.length > 0) {
-        return external.map((item, idx) => {
-          const fallbackMatch = RICH_DEFAULT_MENU.find(r => r.name.toLowerCase() === (item.name || "").toLowerCase());
-          return {
-            id: item.id || `pos-${idx + 1}`,
-            category: item.category || "Cafe Specials",
-            name: item.name || "Wholesome Special",
-            price: Number(item.price) || 100,
-            available: item.available !== false,
-            image: item.image || (fallbackMatch && fallbackMatch.image) || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80",
-            desc: item.desc || item.description || (fallbackMatch && fallbackMatch.desc) || "Freshly prepared wholesome vegetarian recipe made with pure ingredients.",
-            benefits: item.benefits || (fallbackMatch && fallbackMatch.benefits) || "Rich in natural nutrients, freshly cooked without artificial preservatives."
-          };
-        });
-      }
-      return RICH_DEFAULT_MENU;
-    }
-
-    let menuItems = loadMenuData();
+    let menuItems = MASTER_MENU;
     let selectedCategory = "All";
     let cart = {};
 
@@ -828,7 +1352,6 @@
       renderCategories();
       renderMenu();
 
-      // Auto-open Become a Member modal if navigated from Home Page (?member=1)
       const params = new URLSearchParams(window.location.search);
       if (params.get("member") === "1") {
         openMemberModal();
@@ -850,10 +1373,10 @@
     }
 
     function renderCategories() {
-      const cats = ["All", ...new Set(menuItems.map(i => i.category || "Specials"))];
+      const cats = ["All", ...new Set(menuItems.map(i => i.category))];
       const container = document.getElementById("catIconsStrip");
       container.innerHTML = cats.map(c => {
-        const meta = CATEGORY_META[c] || { emoji: "🍲", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" };
+        const meta = CATEGORY_META[c] || { img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=200&q=80" };
         return `
           <div class="cat-icon-card ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">
             <img class="cat-avatar" src="${meta.img}" alt="${c}" />
@@ -872,12 +1395,12 @@
     function renderMenu() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = menuItems.filter(item => {
-        if (item.available === false) return false;
-        const matchCat = selectedCategory === "All" || (item.category || "Specials") === selectedCategory;
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
         const matchText = !q ||
           item.name.toLowerCase().includes(q) ||
           (item.desc || "").toLowerCase().includes(q) ||
-          (item.benefits || "").toLowerCase().includes(q);
+          (item.benefits || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
@@ -894,6 +1417,7 @@
             <div class="card-img-wrap">
               <img src="${item.image}" alt="${item.name}" loading="lazy" />
               <span class="veg-badge"><span class="veg-dot"></span> PURE VEG</span>
+              ${item.portion ? `<span class="portion-pill">${item.portion}</span>` : ""}
               <span class="cat-pill">${item.category}</span>
             </div>
             <div class="card-body">
@@ -930,6 +1454,17 @@
       updateCartBar();
     }
 
+    function clearCart() {
+      cart = {};
+      renderMenu();
+      updateCartBar();
+    }
+
+    function cancelEntireOrder() {
+      clearCart();
+      closeCheckoutModal();
+    }
+
     function getCartTotals() {
       let count = 0;
       let total = 0;
@@ -940,7 +1475,7 @@
           count += qty;
           const sub = item.price * qty;
           total += sub;
-          lines.push({ name: item.name, qty, price: item.price, sub });
+          lines.push({ name: `${item.name}${item.portion ? ` (${item.portion})` : ""}`, qty, price: item.price, sub });
         }
       }
       return { count, total, lines };
