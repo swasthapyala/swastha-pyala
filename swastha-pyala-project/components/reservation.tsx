@@ -39,7 +39,7 @@ export function Reservation() {
     <section id="reserve" aria-labelledby="reserve-heading" className="mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
       <div className="grid gap-12 md:grid-cols-5">
         <div className="flex flex-col gap-5 md:col-span-2">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">Reservations</p>
+          <p className="text-xs font-large uppercase tracking-[0.8em] text-primary">Reservations</p>
           <h2 id="reserve-heading" className="text-3xl font-semibold md:text-5xl">
             Save your seat at our table
           </h2>
