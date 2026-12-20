@@ -56,8 +56,6 @@ export const metadata: Metadata = {
     type: 'website',
   },
 }
-}
-
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#f6f1e4',
