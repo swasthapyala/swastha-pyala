@@ -10,8 +10,6 @@ const dmSerifDisplay = DM_Serif_Display({
   variable: '--font-dm-serif-display',
 })
 
-import type { Metadata } from 'next'
-
 export const metadata: Metadata = {
   title: 'Swastha Pyala Cafe & Restaurant Mhow | Swasthya Kadha, Millets & Healthy Food',
   description:
@@ -56,6 +54,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
 }
+
 export const viewport: Viewport = {
   colorScheme: 'light',
   themeColor: '#f6f1e4',
