@@ -53,9 +53,7 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     type: 'website',
   },
-}
-
-export const viewport: Viewport = 
+export const viewport: Viewport ={ 
   colorScheme: 'light',
   themeColor: '#f6f1e4',
 }
