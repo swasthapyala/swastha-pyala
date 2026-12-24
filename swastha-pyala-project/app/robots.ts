@@ -1,11 +1,20 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+
+export const dynamic = 'force-static'
+export const revalidate = false
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
-    sitemap: 'https://www.swasthapyala.in/sitemap.xml',
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
+    sitemap: [
+      'https://swasthapyala.in/sitemap.xml',
+      'https://www.swasthapyala.in/sitemap.xml',
+    ],
+    host: 'https://www.swasthapyala.in',
   }
 }
