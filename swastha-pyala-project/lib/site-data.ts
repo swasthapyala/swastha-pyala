@@ -3,14 +3,19 @@ export const site = {
   fullName: 'Swastha Pyala Wellness Cafe & Restaurant',
   tagline: 'Health • Vitality • Prosperity',
   phone: '+91 8823882888',
-  phoneHref: 'tel:+91-8823882888',
+  phoneHref: 'tel:+918823882888',
   altPhone: '+91 7987011696',
-  altPhoneHref: 'tel:+918823882888',
+  altPhoneHref: 'tel:+917987011696',
   whatsapp: '918823882888',
   website: 'www.swasthapyala.in',
-  websiteHref: 'www.digiaves.in',
+  websiteHref: 'https://www.swasthapyala.in',
+  parentName: 'Digi Aves Group of Services',
+  parentWebsite: 'www.digiaves.in',
+  parentWebsiteHref: 'https://digiaves.in',
   social: '@swasthapyala',
   socialHref: 'https://www.instagram.com/swasthapyala',
+  facebook: 'Swastha Pyala',
+  facebookHref: 'https://www.facebook.com/YOUR_SWASTHA_PYALA_PAGE',
   payments: 'UPI & PhonePe accepted',
   address:
     'Shop No. 9 & 10, Rudraksh Verma Complex, Rau – Mandleshwar Road (Near Parsi Ki Tekri), Gawali Palasiya, Mhow, Indore (M.P.)',
@@ -18,7 +23,7 @@ export const site = {
     'https://maps.google.com/?q=Rudraksh+Verma+Complex+Rau+Mandleshwar+Road+Gawali+Palasiya+Mhow+Indore',
   hours: [
     { days: 'Monday – Friday', time: '9:00\u00A0AM – 9:00\u00A0PM' },
-    { days: 'Saturday & Sunday', time: '8:00\u00A0AM – 10:00\u00A0PM' },
+    { days: 'Saturday & Sunday', time: '9:00\u00A0AM – 10:00\u00A0PM' },
   ],
 }
 
