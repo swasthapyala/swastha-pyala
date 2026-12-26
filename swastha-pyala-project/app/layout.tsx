@@ -12,8 +12,8 @@ const dmSerifDisplay = DM_Serif_Display({
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': ['CafeOrCoffeeShop', 'Restaurant'],
-  name: 'Swastha Pyala Cafe & Restaurant',
+  '@type': ['Wellness Cafe', 'Restaurant'],
+  name: 'Swastha Pyala Wellness Cafe & Restaurant',
   url: 'https://www.swasthapyala.in/',
   logo: 'https://www.swasthapyala.in/favicon.ico',
   image: 'https://www.swasthapyala.in/favicon.ico',
@@ -31,6 +31,7 @@ const jsonLd = {
     addressRegion: 'MP',
     postalCode: '453441',
     addressCountry: 'IN',
+    contact: '+91 8823882888',
   },
   areaServed: ['Mhow', 'Dr. Ambedkar Nagar', 'Indore'],
 }
