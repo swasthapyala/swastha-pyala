@@ -10,6 +10,31 @@ const dmSerifDisplay = DM_Serif_Display({
   variable: '--font-dm-serif-display',
 })
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['CafeOrCoffeeShop', 'Restaurant'],
+  name: 'Swastha Pyala Cafe & Restaurant',
+  url: 'https://www.swasthapyala.in/',
+  logo: 'https://www.swasthapyala.in/favicon.ico',
+  image: 'https://www.swasthapyala.in/favicon.ico',
+  servesCuisine: '100% Vegetarian, Millet, Herbal Kadha, Jaggery & Honey Beverages',
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Digi Aves Group of Services',
+    url: 'https://www.digiaves.in/',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress:
+      'Shop No 9 & 10, Rudraksh Verma Complex, Rau-Mandleshwar Road, near Parsi Ki Tekri, Gawali Palasia',
+    addressLocality: 'Mhow',
+    addressRegion: 'MP',
+    postalCode: '453441',
+    addressCountry: 'IN',
+  },
+  areaServed: ['Mhow', 'Dr. Ambedkar Nagar', 'Indore'],
+}
+
 export const metadata: Metadata = {
   title: 'Swastha Pyala Cafe & Restaurant Mhow | Swasthya Kadha, Millets & Healthy Food',
   description:
@@ -44,6 +69,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.swasthapyala.in',
   },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
   openGraph: {
     title: 'Swastha Pyala Cafe & Restaurant | Healthy & Ayurvedic Food in Mhow',
     description:
@@ -68,6 +98,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={dmSerifDisplay.variable}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
