@@ -18,6 +18,7 @@ export default function Page() {
         <MenuSection />
         <Reservation />
         <Visit />
+        <YogaMembershipSection />
       </main>
       <SiteFooter />
     </>
