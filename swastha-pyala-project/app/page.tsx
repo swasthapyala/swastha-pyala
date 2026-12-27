@@ -7,8 +7,6 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { Visit } from '@/components/visit'
 import YogaMembershipSection from "@/components/YogaMembershipSection";
-
-
 export default function Page() {
   return (
     <>
